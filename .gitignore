@@ -1,0 +1,23 @@
+# --- Secrets : JAMAIS commites ---
+.env
+.env.*
+!.env.example
+
+# --- Dependances ---
+node_modules/
+vendor/
+
+# ---Builds ---
+dist/
+build/
+
+# ---OS/editeurs ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+#---Logs---
+*.log
+npm-debug.log*

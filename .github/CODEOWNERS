@@ -1,0 +1,10 @@
+# Relecture par defaut : les deux
+* @Mikado04 @Cephas-67
+
+#Chacun propriétaire de son domaine
+/Backend/ @Mikado04
+/db/ @Mikado04
+/Frontend/ @Cephas-67
+
+#Le contrat d'API : accord des deux obligatoire
+/docs/api-contract.md @Mikado04 @Cephas-67

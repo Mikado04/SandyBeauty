@@ -1,110 +1,8 @@
--- =====================================================================
--- SANDY BEAUTY S.L - Catalogue complet des produits (version française)
--- Base de données prête pour un projet Laravel
--- Genere automatiquement - Les noms de marque/variantes ('Sandy ...')
--- sont volontairement conserves tels quels (non traduits).
--- =====================================================================
-
-SET NAMES utf8mb4;
-SET FOREIGN_KEY_CHECKS = 0;
-
--- ---------------------------------------------------------------------
--- SCHEMA
--- ---------------------------------------------------------------------
-
-DROP TABLE IF EXISTS `product_variants`;
-DROP TABLE IF EXISTS `products`;
-DROP TABLE IF EXISTS `categories`;
-DROP TABLE IF EXISTS `collections`;
-DROP TABLE IF EXISTS `company_info`;
-
-CREATE TABLE `company_info` (
-  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `name` VARCHAR(255) NOT NULL,
-  `tagline` TEXT NULL,
-  `phone_1` VARCHAR(50) NULL,
-  `phone_2` VARCHAR(50) NULL,
-  `email` VARCHAR(255) NULL,
-  `website` VARCHAR(255) NULL,
-  `address` VARCHAR(255) NULL,
-  `copyright` TEXT NULL,
-  `created_at` TIMESTAMP NULL DEFAULT NULL,
-  `updated_at` TIMESTAMP NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `collections` (
-  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `name` VARCHAR(255) NOT NULL,
-  `slug` VARCHAR(255) NOT NULL UNIQUE,
-  `positioning` TEXT NULL,
-  `packaging` VARCHAR(255) NULL,
-  `price_positioning` VARCHAR(255) NULL,
-  `sort_order` INT UNSIGNED DEFAULT 0,
-  `created_at` TIMESTAMP NULL DEFAULT NULL,
-  `updated_at` TIMESTAMP NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `categories` (
-  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `collection_id` BIGINT UNSIGNED NOT NULL,
-  `name` VARCHAR(255) NOT NULL,
-  `slug` VARCHAR(255) NOT NULL,
-  `icon` VARCHAR(10) NULL,
-  `products_count` INT UNSIGNED DEFAULT 0,
-  `sort_order` INT UNSIGNED DEFAULT 0,
-  `created_at` TIMESTAMP NULL DEFAULT NULL,
-  `updated_at` TIMESTAMP NULL DEFAULT NULL,
-  CONSTRAINT `fk_categories_collection` FOREIGN KEY (`collection_id`) REFERENCES `collections` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `products` (
-  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `category_id` BIGINT UNSIGNED NOT NULL,
-  `code` VARCHAR(50) NOT NULL,
-  `name` VARCHAR(255) NOT NULL,
-  `format` VARCHAR(255) NULL,
-  `pao_months` INT UNSIGNED NULL COMMENT 'Periode Apres Ouverture, en mois',
-  `price_min` DECIMAL(10,2) NULL,
-  `price_max` DECIMAL(10,2) NULL,
-  `price_currency` VARCHAR(10) DEFAULT 'FCFA',
-  `positioning` TEXT NULL,
-  `sort_order` INT UNSIGNED DEFAULT 0,
-  `created_at` TIMESTAMP NULL DEFAULT NULL,
-  `updated_at` TIMESTAMP NULL DEFAULT NULL,
-  CONSTRAINT `fk_products_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `product_variants` (
-  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `product_id` BIGINT UNSIGNED NOT NULL,
-  `variant_code` VARCHAR(50) NULL,
-  `variant_name` VARCHAR(255) NOT NULL COMMENT 'Nom de marque, non traduit intentionnellement',
-  `formulation` VARCHAR(255) NULL,
-  `attributes` JSON NULL COMMENT 'Paires cle/valeur traduites en francais (type_peau, benefice_cle, arome, texture, etc.)',
-  `price_min` DECIMAL(10,2) NULL,
-  `price_max` DECIMAL(10,2) NULL,
-  `sort_order` INT UNSIGNED DEFAULT 0,
-  `created_at` TIMESTAMP NULL DEFAULT NULL,
-  `updated_at` TIMESTAMP NULL DEFAULT NULL,
-  CONSTRAINT `fk_variants_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- ---------------------------------------------------------------------
--- DONNEES : company_info
--- ---------------------------------------------------------------------
 INSERT INTO `company_info` (`id`, `name`, `tagline`, `phone_1`, `phone_2`, `email`, `website`, `address`, `copyright`, `created_at`, `updated_at`) VALUES
 (1, 'Sandy Beauty S.L', 'Avec la cosmétique verte de Sandy Beauty, laissez-vous dorloter et soigner par Mère Nature', '+240 222 146 938', '+240 555 971 269', 'info@sandybeautyeg.com', 'https://www.sandybeautyeg.com', 'Buena Esperanza 1 R15 (Malabo)', '© 2026 Sandy Beauty S.L. Biocosmétique Équatoguinéenne - Tous droits réservés', NOW(), NOW());
-
--- ---------------------------------------------------------------------
--- DONNEES : collections
--- ---------------------------------------------------------------------
 INSERT INTO `collections` (`id`, `name`, `slug`, `positioning`, `packaging`, `price_positioning`, `sort_order`, `created_at`, `updated_at`) VALUES
 (1, 'Collection Bella Ecuatoguineana', 'bella-ecuatoguineana', 'Luxe, exclusivité et haute efficacité. Formulations brevetées à base d''ingrédients autochtones de Guinée Équatoriale.', 'Verre émeraude + finitions dorées', NULL, 1, NOW(), NOW()),
 (2, 'Collection Sandy Natur', 'sandy-natur', 'Soin quotidien, naturel et efficace. Ingrédients traditionnels pour une routine beauté accessible.', 'PETG recyclable + détails dorés', NULL, 2, NOW(), NOW());
-
--- ---------------------------------------------------------------------
--- DONNEES : categories
--- ---------------------------------------------------------------------
 INSERT INTO `categories` (`id`, `collection_id`, `name`, `slug`, `icon`, `products_count`, `sort_order`, `created_at`, `updated_at`) VALUES
 (1, 1, 'Visage', 'bella-ecuatoguineana-visage', '🧴', 6, 1, NOW(), NOW()),
 (2, 1, 'Corps', 'bella-ecuatoguineana-corps', '🧴', 4, 2, NOW(), NOW()),
@@ -116,10 +14,6 @@ INSERT INTO `categories` (`id`, `collection_id`, `name`, `slug`, `icon`, `produc
 (8, 2, 'Corps', 'sandy-natur-corps', '🧴', 3, 2, NOW(), NOW()),
 (9, 2, 'Capillaire', 'sandy-natur-capillaire', '🧴', 2, 3, NOW(), NOW()),
 (10, 2, 'Savons', 'sandy-natur-savons', '🧼', 4, 4, NOW(), NOW());
-
--- ---------------------------------------------------------------------
--- DONNEES : products
--- ---------------------------------------------------------------------
 INSERT INTO `products` (`id`, `category_id`, `code`, `name`, `format`, `pao_months`, `price_min`, `price_max`, `price_currency`, `positioning`, `sort_order`, `created_at`, `updated_at`) VALUES
 (1, 1, 'BEF-001', 'Gel Facial', 'Flacon airless 100 ml', 6, NULL, NULL, 'FCFA', 'Nettoyant facial purifiant et équilibrant', 1, NOW(), NOW()),
 (2, 1, 'BEF-002', 'Crème Facial', 'Pot en verre émeraude 50 ml + couvercle doré', 6, 25000, 30000, 'FCFA', 'Crème faciale nourrissante et régénérante', 2, NOW(), NOW()),
@@ -158,11 +52,7 @@ INSERT INTO `products` (`id`, `category_id`, `code`, `name`, `format`, `pao_mont
 (35, 10, 'SNJ-002', 'Épices en Poudre', 'Flacon PETG 100 g', 24, NULL, NULL, 'FCFA', 'Poudre purifiante pour le bain', 2, NOW(), NOW()),
 (36, 10, 'SNJ-003', 'Sel de Bain', 'Sachet kraft refermable 500 g', 24, NULL, NULL, 'FCFA', 'Sel marin relaxant', 3, NOW(), NOW()),
 (37, 10, 'SNJ-004', 'Bombes de Bain', 'Boîte en carton (3 unités)', 24, NULL, NULL, 'FCFA', 'Bombes effervescentes', 4, NOW(), NOW());
-
--- ---------------------------------------------------------------------
--- DONNEES : product_variants
--- ---------------------------------------------------------------------
-INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_name`, `formulation`, `attributes`, `price_min`, `price_max`, `sort_order`, `created_at`, `updated_at`) VALUES
+INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_name`, `formulation`, `specs`, `price_min`, `price_max`, `sort_order`, `created_at`, `updated_at`) VALUES
 (1, 1, NULL, 'Sandy Centella', 'Centella asiatica', '{"type_peau": "Sensible / Réactive", "benefice_cle": "Apaisant, anti-rougeurs, régénérant"}', NULL, NULL, 1, NOW(), NOW()),
 (2, 1, NULL, 'Sandy Aloe+', 'Aloe vera + extraits', '{"type_peau": "Tous types / Déshydratée", "benefice_cle": "Hydratant, réparateur, rafraîchissant"}', NULL, NULL, 2, NOW(), NOW()),
 (3, 1, NULL, 'Sandy Rosi', 'Pétales de rose', '{"type_peau": "Sèche / Mature", "benefice_cle": "Adoucissant, nourrissant, aromatique"}', NULL, NULL, 3, NOW(), NOW()),
@@ -203,8 +93,7 @@ INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_nam
 (38, 10, NULL, 'Sandy Relax', 'Camomille + huiles essentielles', '{"type_peau": "Sensible / Sèche", "benefice_cle": "Apaisant, relaxant, adoucissant", "arome": "Floral"}', NULL, NULL, 4, NOW(), NOW()),
 (39, 11, NULL, 'Sandy Cocomilk', 'Lait de coco', '{"type_cheveux": "Sec / Abîmé", "benefice_cle": "Nourrissant, adoucissant, réparateur"}', NULL, NULL, 1, NOW(), NOW()),
 (40, 11, NULL, 'Sandy Moringa', 'Moringa', '{"type_cheveux": "Normal / Gras", "benefice_cle": "Purifiant, nourrissant, fortifiant"}', NULL, NULL, 2, NOW(), NOW());
-
-INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_name`, `formulation`, `attributes`, `price_min`, `price_max`, `sort_order`, `created_at`, `updated_at`) VALUES
+INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_name`, `formulation`, `specs`, `price_min`, `price_max`, `sort_order`, `created_at`, `updated_at`) VALUES
 (41, 11, NULL, 'Sandy Neem', 'Neem', '{"type_cheveux": "Avec pellicules", "benefice_cle": "Purifiant, antibactérien, apaisant"}', NULL, NULL, 3, NOW(), NOW()),
 (42, 12, NULL, 'Sandy Cocomilk', 'Huile de coco', '{"type_cheveux": "Sec / Abîmé", "benefice_cle": "Nourrit les pointes, répare, apporte de la brillance", "application": "Pointes et longueurs"}', NULL, NULL, 1, NOW(), NOW()),
 (43, 12, NULL, 'Sandy Moringa', 'Huile de moringa', '{"type_cheveux": "Normal / Fragile", "benefice_cle": "Fortifie, nourrit, prévient la chute", "application": "Cuir chevelu"}', NULL, NULL, 2, NOW(), NOW()),
@@ -245,8 +134,7 @@ INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_nam
 (78, 15, 'BEE-ESP-007', 'Sandy Moringa', 'Moringa', '{"benefice_cle": "Nourrissant & Antioxydant", "peau_recommandee": "Mixte/Sans éclat"}', NULL, NULL, 7, NOW(), NOW()),
 (79, 15, 'BEE-ESP-008', 'Sandy Hibiscus', 'Fleur d''Hibiscus', '{"benefice_cle": "Illuminateur & Antioxydant", "peau_recommandee": "Terne/Avec taches"}', NULL, NULL, 8, NOW(), NOW()),
 (80, 16, NULL, 'Sandy Relax', 'Sel marin + camomille', '{"benefice_cle": "Relaxant, apaisant, anti-stress", "arome": "Floral doux", "couleur": "Blanc avec fleurs"}', NULL, NULL, 1, NOW(), NOW());
-
-INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_name`, `formulation`, `attributes`, `price_min`, `price_max`, `sort_order`, `created_at`, `updated_at`) VALUES
+INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_name`, `formulation`, `specs`, `price_min`, `price_max`, `sort_order`, `created_at`, `updated_at`) VALUES
 (81, 16, NULL, 'Sandy Detox', 'Sel marin + argile', '{"benefice_cle": "Détoxifiant, purifiant, revitalisant", "arome": "Terreux", "couleur": "Vert/argile"}', NULL, NULL, 2, NOW(), NOW()),
 (82, 16, NULL, 'Sandy Rosi', 'Sel marin + rose', '{"benefice_cle": "Adoucissant, aromatique, apaisant", "arome": "Floral", "couleur": "Rose clair"}', NULL, NULL, 3, NOW(), NOW()),
 (83, 17, NULL, 'Sandy Relax', 'Camomille + sels', '{"benefice_cle": "Relaxant, apaisant", "arome": "Camomille", "couleur": "Blanc"}', NULL, NULL, 1, NOW(), NOW()),
@@ -287,8 +175,7 @@ INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_nam
 (118, 25, 'SNF-CR-09', 'Sandy Limon', 'Citron', '{"type_peau": "Mixte / Avec taches", "benefice_principal": "Rafraîchissante, Éclaircissante, Antioxydante", "texture": "Gel-crème", "arome": "Agrumes frais"}', NULL, NULL, 9, NOW(), NOW()),
 (119, 26, NULL, 'Sandy Aloe+', 'Aloe + micelles', '{"benefice_cle": "Nettoyante, hydratante, douce"}', NULL, NULL, 1, NOW(), NOW()),
 (120, 27, NULL, 'Sandy Shea Butter', 'Karité + miel', '{"benefice_cle": "Protecteur, hydratant, nourrissant"}', NULL, NULL, 1, NOW(), NOW());
-
-INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_name`, `formulation`, `attributes`, `price_min`, `price_max`, `sort_order`, `created_at`, `updated_at`) VALUES
+INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_name`, `formulation`, `specs`, `price_min`, `price_max`, `sort_order`, `created_at`, `updated_at`) VALUES
 (121, 27, NULL, 'Sandy Honey', 'Miel + karité', '{"benefice_cle": "Réparateur, adoucissant"}', NULL, NULL, 2, NOW(), NOW()),
 (122, 28, NULL, 'Sandy Patatan', 'Pomme de terre', '{"benefice_cle": "Apaisant, adoucissant, rafraîchissant"}', NULL, NULL, 1, NOW(), NOW()),
 (123, 29, 'SN-GD-01', 'Sandy Papaya', 'Papaye', '{"type_peau": "Tous types", "benefice_principal": "Exfoliant doux, Illuminateur, Nourrissant", "arome": "Tropical sucré", "texture": "Gel crémeux"}', NULL, NULL, 1, NOW(), NOW()),
@@ -327,7 +214,3 @@ INSERT INTO `product_variants` (`id`, `product_id`, `variant_code`, `variant_nam
 (156, 34, 'SNJ-09', 'Sandy Whitey', 'Riz', '{"type_peau": "Mixte / Grasse", "benefice_principal": "Unifiant, Illuminateur, Matifiant", "texture": "Crémeux", "arome": "Neutre subtil"}', NULL, NULL, 9, NOW(), NOW()),
 (157, 35, NULL, 'Sandy Curcuma', 'Curcuma', '{"benefice_cle": "Anti-inflammatoire, illuminateur, antioxydant"}', NULL, NULL, 1, NOW(), NOW()),
 (158, 36, NULL, 'Sandy Relax', 'Sel marin + camomille', '{"benefice_cle": "Relaxant, apaisant, anti-stress"}', NULL, NULL, 1, NOW(), NOW());
-
-SET FOREIGN_KEY_CHECKS = 1;
-
--- Total : 2 collections, 10 categories, 37 produits, 158 variantes.
