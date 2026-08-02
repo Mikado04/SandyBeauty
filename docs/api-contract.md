@@ -12,6 +12,15 @@
   séparateur de milliers par espace : `12 000 FCFA`.
 - Les dates sont en ISO 8601 UTC (`2026-07-31T14:22:05Z`).
 - Tri par défaut : `sort_order` croissant, puis `name`.
+- Les images sont toujours des **URL absolues**, directement utilisables dans `src`.
+  Le stockage (serveur ou CDN) est un détail d'implémentation, invisible du front :
+  il peut changer sans aucun impact sur ce contrat.
+- `image` (singulier) = visuel principal, `null` si absent. `images` (pluriel,
+  fiche produit uniquement) = tous les visuels, le `is_primary` en premier.
+- ⚠️ **Aucune image n'est encore en base.** `image` vaut `null` pour les 37 produits :
+  prévoir un placeholder dès maintenant, c'est l'état normal pendant plusieurs semaines.
+- `in_stock` est un booléen simple — pas de quantité, pas de gestion de stock.
+
 
 ## Authentification
 
@@ -44,21 +53,31 @@ Header sur toute route protégée : `Authorization: Bearer <token>`
 ### GET /products
 Query : `collection=<slug>` `category=<slug>` `q=<recherche>` `page=1` `per_page=24` (max 100)
 
-{ "data": [ { "id": 12, "code": "SB-001", "name": "…", "format": "30 ml",
-              "pao_months": 6, "positioning": "…",
+{ "data": [ { "id": 12, "code": "SB-001", "slug": "serum-hydratant", "name": "…",
+              "format": "30 ml", "pao_months": 6,
+              "positioning": "…", "description": "…",
+              "in_stock": true,
               "price": { "min": 12000, "max": 15000, "currency": "FCFA" },
+              "image": { "url": "https://…/serum-01.webp", "alt": "…" },
               "category": { "id": 3, "name": "…", "slug": "…" },
               "collection": { "id": 1, "name": "…", "slug": "…" },
               "variants_count": 4 } ],
   "meta": { "current_page": 1, "per_page": 24, "last_page": 2, "total": 37 } }
 
 ### GET /products/{id}
-Identique, plus `variants` :
+
+Identique à un élément de la liste, plus `images` et `variants` :
+
+"images": [ { "url": "https://…/serum-01.webp", "alt": "…",
+              "is_primary": true, "variant_id": null } ]
 
 "variants": [ { "id": 41, "variant_code": "…", "variant_name": "…",
-                "formulation": "…",
+                "formulation": "…", "in_stock": true,
                 "specs": { "type_peau": "…", "benefice_cle": "…" },
                 "price": { "min": 12000, "max": 12000, "currency": "FCFA" } } ]
+
+`variant_id` non nul signifie que l'image illustre cette variante précise —
+utile pour changer le visuel quand l'utilisateur sélectionne une déclinaison.
 
 `specs` est un dictionnaire **ouvert** clé→chaîne, à afficher tel quel sous forme
 de liste. Ne pas le typer strictement : les clés peuvent évoluer.
@@ -77,15 +96,17 @@ de liste. Ne pas le typer strictement : les clés peuvent évoluer.
 | 422 | `{ "message": "…", "errors": { "email": ["…"] } }` |
 | 429 | `{ "message": "Too Many Attempts." }` |
 
-## Points ouverts (à trancher avant développement front)
+## Points ouverts
 
-- [ ] **Images produit** — aucune colonne n'existe. À décider : `image_url` sur
-      `products`, ou table `product_images` (plusieurs visuels + ordre) ?
-      Sans réponse, le front ne peut pas maquetter les cartes produit.
-- [ ] **Stock** — absent du schéma. Prévoir un état « rupture » ou non ?
-- [ ] **Description produit** — seul `positioning` existe. Suffisant, ou ajouter
-      un champ `description` long ?
-- [ ] **Panier / commandes** — hors périmètre de la v1 ? Si non, tables à créer.
+- [x] **Images produit** — forme figée : URL absolues, `image` en liste et `images[]`
+      en fiche. Table `product_images` créée (vide). Le **stockage** (o2switch
+      `storage/` ou CDN) reste à décider, sans impact sur le front.
+- [x] **Stock** — `in_stock` booléen sur `products` et `product_variants`.
+- [x] **Description** — champ `description` ajouté, distinct de `positioning`
+      (qui reste un texte de positionnement interne).
+- [x] **Rôles** — `role` (`admin` / `client`) en base, avec `client` par défaut.
+- [ ] **Panier / commandes** — hors périmètre v1 ? Si non, tables à créer.
+- [ ] **Application des droits admin** — middleware pas encore écrit.
 
 ## Progression
 
