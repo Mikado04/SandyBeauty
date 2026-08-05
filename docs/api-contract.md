@@ -106,18 +106,11 @@ de liste. Ne pas le typer strictement : les clés peuvent évoluer.
       (qui reste un texte de positionnement interne).
 - [x] **Rôles** — `role` (`admin` / `client`) en base, avec `client` par défaut.
 - [ ] **Panier / commandes** — hors périmètre v1 ? Si non, tables à créer.
-- [ ] **Application des droits admin** — middleware pas encore écrit.
+- [x] **Application des droits admin** — middleware `admin`
+      (`App\Http\Middleware\EnsureUserIsAdmin`), alias déclaré dans `bootstrap/app.php`.
+      Aucune route ne l'utilise encore : à brancher sur les futures routes d'administration.
 
 ## Progression
-
-| Endpoint | Backend | Utilisé par le front |
-|---|---|---|
-| GET /collections | ⬜ | ⬜ |
-| GET /categories | ⬜ | ⬜ |
-| GET /products | ⬜ | ⬜ |
-| GET /products/{id} | ⬜ | ⬜ |
-| GET /company-info | ⬜ | ⬜ |
-| POST /auth/* | ⬜ | ⬜ |
 
 | Endpoint | Backend | Utilisé par le front |
 |---|---|---|
@@ -126,5 +119,9 @@ de liste. Ne pas le typer strictement : les clés peuvent évoluer.
 | GET /products | ✅ | ⬜ |
 | GET /products/{id} | ✅ | ⬜ |
 | GET /company-info | ✅ | ⬜ |
-| POST /auth/* | ⬜ | ⬜ |
+| POST /auth/* | ✅ | ⬜ |
+
+`POST /auth/register` → **201** (et non 200) · même corps que login
+`GET /auth/me` → `{ "data": { … } }` — enveloppé, contrairement à login/register
+ qui renvoient `{ "token": …, "user": { … } }` à plat
 

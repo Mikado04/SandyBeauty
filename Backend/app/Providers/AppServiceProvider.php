@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\ServiceProvider;
 
@@ -21,10 +22,17 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
-        AnonymousResourceCollection::macro('paginationInformation', function ($request, $paginated, $default) {
-        unset($default['links'], $default['meta']['links']);
+        ResetPassword::createUrlUsing(function ($user, string $token) {
+            return config('app.frontend_url')
+                . '/reinitialiser-mot-de-passe'
+                . '?token=' . $token
+                . '&email=' . urlencode($user->email);
+        });
 
-        return $default;
-    });
+        AnonymousResourceCollection::macro('paginationInformation', function ($request, $paginated, $default) {
+            unset($default['links'], $default['meta']['links']);
+
+            return $default;
+        });
     }
 }
