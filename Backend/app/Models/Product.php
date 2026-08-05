@@ -29,7 +29,9 @@ class Product extends Model
 
     public function variants(): HasMany
     {
-        return $this->hasMany(ProductVariant::class)->orderBy('sort_order');
+        return $this->hasMany(ProductVariant::class)
+        ->orderBy('sort_order')
+        ->chaperone();
     }
 
     public function images(): HasMany
@@ -38,10 +40,12 @@ class Product extends Model
         ->orderByDesc('is_primary')
         ->orderBy('sort_order');
     }
-    public function primaryImages(): HasOne
+    public function primaryImage(): HasOne
     {
         return $this->hasOne(ProductImage::class)
         ->orderByDesc('is_primary')
         ->orderBy('sort_order');
     }
+
+    
 }

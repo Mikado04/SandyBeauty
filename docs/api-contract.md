@@ -118,3 +118,13 @@ de liste. Ne pas le typer strictement : les clés peuvent évoluer.
 | GET /products/{id} | ⬜ | ⬜ |
 | GET /company-info | ⬜ | ⬜ |
 | POST /auth/* | ⬜ | ⬜ |
+
+| Endpoint | Backend | Utilisé par le front |
+|---|---|---|
+| GET /collections | ✅ | ⬜ |
+| GET /categories | ✅ | ⬜ |
+| GET /products | ✅ | ⬜ |
+| GET /products/{id} | ✅ | ⬜ |
+| GET /company-info | ✅ | ⬜ |
+| POST /auth/* | ⬜ | ⬜ |
+

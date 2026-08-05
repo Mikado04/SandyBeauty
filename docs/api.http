@@ -1,0 +1,51 @@
+@host = http://localhost:8000/api
+
+### Tous les produits
+GET {{host}}/products
+Accept: application/json
+
+### Pagination — page 2, 5 par page
+
+GET {{host}}/products?per_page=5&page=2
+Accept: application/json
+
+### Filtre par catégorie
+GET {{host}}/products?category=bella-ecuatoguineana-visage
+Accept: application/json
+
+### Filtre par collection
+GET {{host}}/products?collection=sandy-natur
+Accept: application/json
+
+### Recherche plein texte
+GET {{host}}/products?q=gel
+Accept: application/json
+
+### Fiche produit — avec variantes et images
+GET {{host}}/products/1
+Accept: application/json
+
+### 404 attendu
+GET {{host}}/products/9999
+Accept: application/json
+
+### 422 attendu — per_page dépasse 100
+GET {{host}}/products?per_page=999
+Accept: application/json
+
+### Collections
+GET {{host}}/collections
+Accept: application/json
+
+### Catégories
+GET {{host}}/categories
+Accept: application/json
+
+### Catégories d'une collection
+GET {{host}}/categories?collection=sandy-natur
+Accept: application/json
+
+### Infos société
+GET {{host}}/company-info
+Accept: application/json
+
