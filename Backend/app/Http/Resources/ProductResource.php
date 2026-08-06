@@ -26,10 +26,32 @@ class ProductResource extends JsonResource
             'in_stock' => $this->in_stock,
 
             'price' => [
+                // min / max : fourchette d'affichage du catalogue.
                 'min' => $this->price_min === null ? null : (float) $this->price_min,
                 'max' => $this->price_max === null ? null : (float) $this->price_max,
+                // current : prix unitaire de vente, le seul qui part au panier.
+                // null signifie « pas vendable en ligne ».
+                'current' => $this->price === null ? null : (float) $this->price,
                 'currency' => $this->price_currency,
             ],
+
+            // Règle de commandabilité calculée par le serveur, pour que le front
+            // n'ait pas à la réimplémenter : une logique dupliquée finirait par
+            // diverger, et un bouton « ajouter » s'activerait sur un article que
+            // l'API refuse. Voir Product::estCommandable().
+            'orderable' => $this->estCommandable(),
+
+            // Les quantités restent réservées à l'administration : publier son
+            // inventaire renseignerait la concurrence sur les volumes écoulés.
+            //
+            // `user('sanctum')` et non `user()` : cette ressource est servie aussi
+            // par les routes publiques, où le middleware auth:sanctum ne tourne
+            // pas. Le garde par défaut y est `web`, qui ignore le jeton Bearer —
+            // un administrateur n'aurait donc jamais vu ce champ.
+            'stock_quantity' => $this->when(
+                $request->user('sanctum')?->isAdmin() ?? false,
+                fn () => $this->stock_quantity
+            ),
 
             'image' => $this->whenLoaded('primaryImage', fn() => [
                 'url' => $this->primaryImage->url,

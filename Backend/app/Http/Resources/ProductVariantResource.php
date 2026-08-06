@@ -25,8 +25,21 @@ class ProductVariantResource extends JsonResource
             'price' => [
                 'min' => $this->price_min === null ? null : (float) $this->price_min,
                 'max' => $this->price_max === null ? null : (float) $this->price_max,
+                // Prix unitaire applicable : celui de la déclinaison, à défaut
+                // celui du produit. Voir ProductVariant::prixUnitaire().
+                'current' => $this->prixUnitaire() === null ? null : (float) $this->prixUnitaire(),
+                // Une déclinaison n'a pas de devise propre, elle hérite du produit.
                 'currency' => $this->product->price_currency,
             ],
+
+            'orderable' => $this->estCommandable(),
+
+            // `user('sanctum')` : la fiche produit publique ne fait pas tourner
+            // auth:sanctum, le garde par défaut y ignorerait le jeton Bearer.
+            'stock_quantity' => $this->when(
+                $request->user('sanctum')?->isAdmin() ?? false,
+                fn () => $this->stock_quantity
+            ),
         ];
     }
 }

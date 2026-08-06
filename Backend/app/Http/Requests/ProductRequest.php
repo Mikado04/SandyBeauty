@@ -46,10 +46,15 @@ class ProductRequest extends FormRequest
             'pao_months'     => ['nullable', 'integer', 'min:0', 'max:120'],
             'price_min'      => ['nullable', 'numeric', 'min:0'],
             'price_max'      => ['nullable', 'numeric', 'min:0'],
+            // Prix unitaire de vente, distinct de la fourchette d'affichage.
+            // Sans lui, l'article n'est pas commandable : voir Product::estCommandable().
+            'price'          => ['nullable', 'numeric', 'min:0'],
             'price_currency' => ['nullable', 'string', 'max:10'],
             'positioning'    => ['nullable', 'string'],
             'description'    => ['nullable', 'string'],
             'in_stock'       => ['nullable', 'boolean'],
+            // null = stock non suivi, in_stock fait alors seul foi.
+            'stock_quantity' => ['nullable', 'integer', 'min:0'],
             'sort_order'     => ['nullable', 'integer', 'min:0'],
         ];
     }

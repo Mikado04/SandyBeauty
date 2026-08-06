@@ -15,6 +15,10 @@ class ProductImageResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            // Exposé pour que le front d'administration puisse cibler une image
+            // après l'avoir envoyée. `path` reste volontairement absent : le
+            // contrat promet que le stockage est invisible du front.
+            'id' => $this->id,
             'url' => $this->url,
             'alt' => $this->alt,
             'is_primary' => $this->is_primary,
