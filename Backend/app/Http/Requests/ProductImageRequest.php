@@ -52,6 +52,7 @@ class ProductImageRequest extends FormRequest
                 : ['prohibited'],
 
             'alt'                => ['nullable', 'string', 'max:255'],
+            'alt_es'             => ['nullable', 'string', 'max:255'],
             'is_primary'         => ['nullable', 'boolean'],
             'sort_order'         => ['nullable', 'integer', 'min:0'],
             'product_variant_id' => [

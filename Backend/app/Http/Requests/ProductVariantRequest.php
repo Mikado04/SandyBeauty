@@ -27,10 +27,14 @@ class ProductVariantRequest extends FormRequest
 
         return [
             'variant_code' => ['nullable', 'string', 'max:50'],
-            'variant_name' => [$required, 'string', 'max:255'],
-            'formulation'  => ['nullable', 'string', 'max:255'],
-            'specs'        => ['nullable', 'array'],
-            'specs.*'      => ['string'],
+            'variant_name'    => [$required, 'string', 'max:255'],
+            'variant_name_es' => ['nullable', 'string', 'max:255'],
+            'formulation'     => ['nullable', 'string', 'max:255'],
+            'formulation_es'  => ['nullable', 'string', 'max:255'],
+            'specs'           => ['nullable', 'array'],
+            'specs.*'         => ['string'],
+            'specs_es'        => ['nullable', 'array'],
+            'specs_es.*'      => ['string'],
             'price_min'    => ['nullable', 'numeric', 'min:0'],
             'price_max'    => ['nullable', 'numeric', 'min:0'],
             // Prix unitaire de vente. Laissé à null, la déclinaison se vend au

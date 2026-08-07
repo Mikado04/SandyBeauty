@@ -12,8 +12,10 @@ class ProductImage extends Model
     /** @use HasFactory<\Database\Factories\ProductImageFactory> */
     use HasFactory;
 
+    use Concerns\HasTranslations;
+
     protected $fillable = [
-        'product_id', 'product_variant_id', 'path', 'alt', 'is_primary', 'sort_order',
+        'product_id', 'product_variant_id', 'path', 'alt', 'alt_es', 'is_primary', 'sort_order',
     ];
 
     protected function casts(): array

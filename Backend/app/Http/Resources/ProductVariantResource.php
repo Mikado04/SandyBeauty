@@ -17,10 +17,10 @@ class ProductVariantResource extends JsonResource
         return [
             'id' => $this->id,
             'variant_code' => $this->variant_code,
-            'variant_name' => $this->variant_name,
-            'formulation' => $this->formulation,
+            'variant_name' => $this->traduire('variant_name'),
+            'formulation' => $this->traduire('formulation'),
             'in_stock' => $this->in_stock,
-            'specs' => $this->specs ?? [],
+            'specs' => $this->traduire('specs') ?? [],
 
             'price' => [
                 'min' => $this->price_min === null ? null : (float) $this->price_min,
@@ -39,6 +39,17 @@ class ProductVariantResource extends JsonResource
             'stock_quantity' => $this->when(
                 $request->user('sanctum')?->isAdmin() ?? false,
                 fn () => $this->stock_quantity
+            ),
+
+            // Voir ProductResource : sans les valeurs brutes, l'administration
+            // recopierait le francais dans les champs espagnols.
+            'translations' => $this->when(
+                $request->user('sanctum')?->isAdmin() ?? false,
+                fn () => [
+                    'variant_name' => $this->traductions('variant_name'),
+                    'formulation'  => $this->traductions('formulation'),
+                    'specs'        => $this->traductions('specs'),
+                ]
             ),
         ];
     }

@@ -17,10 +17,15 @@ class CategoryResource extends JsonResource
         return [
             'id' => $this->id,
             'collection_id' => $this->collection_id,
-            'name' => $this->name,
+            'name' => $this->traduire('name'),
             'slug' => $this->slug,
             'icon' => $this->icon,
             'products_count' => $this->products_count,
+
+            'translations' => $this->when(
+                $request->user('sanctum')?->isAdmin() ?? false,
+                fn () => ['name' => $this->traductions('name')]
+            ),
         ];
     }
 }

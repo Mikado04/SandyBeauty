@@ -18,11 +18,13 @@ class ProductResource extends JsonResource
             'id' => $this->id,
             'code' => $this->code,
             'slug' => $this->slug,
-            'name' => $this->name,
+            // Champs traduits : le serveur sert la langue demandée (?lang= ou
+            // Accept-Language) et se rabat sur l'autre si elle n'est pas saisie.
+            'name' => $this->traduire('name'),
             'format' => $this->format,
             'pao_months' => $this->pao_months,
-            'positioning' => $this->positioning,
-            'description' => $this->description,
+            'positioning' => $this->traduire('positioning'),
+            'description' => $this->traduire('description'),
             'in_stock' => $this->in_stock,
 
             'price' => [
@@ -51,6 +53,19 @@ class ProductResource extends JsonResource
             'stock_quantity' => $this->when(
                 $request->user('sanctum')?->isAdmin() ?? false,
                 fn () => $this->stock_quantity
+            ),
+
+            // Valeurs brutes des deux langues, sans repli, pour l'administration.
+            // Indispensable : un formulaire alimente par les champs traduits
+            // afficherait le francais la ou l'espagnol manque, et l'enregistrerait
+            // comme traduction espagnole au premier envoi.
+            'translations' => $this->when(
+                $request->user('sanctum')?->isAdmin() ?? false,
+                fn () => [
+                    'name'        => $this->traductions('name'),
+                    'positioning' => $this->traductions('positioning'),
+                    'description' => $this->traductions('description'),
+                ]
             ),
 
             'image' => $this->whenLoaded('primaryImage', fn() => [

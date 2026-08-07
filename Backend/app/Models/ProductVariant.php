@@ -11,15 +11,18 @@ class ProductVariant extends Model
     /** @use HasFactory<\Database\Factories\ProductVariantFactory> */
     use HasFactory;
 
+    use Concerns\HasTranslations;
+
     protected $fillable = [
-        'product_id', 'variant_code', 'variant_name', 'formulation',
-        'specs', 'price_min', 'price_max', 'price', 'in_stock', 'stock_quantity', 'sort_order',
+        'product_id', 'variant_code', 'variant_name', 'variant_name_es', 'formulation', 'formulation_es',
+        'specs', 'specs_es', 'price_min', 'price_max', 'price', 'in_stock', 'stock_quantity', 'sort_order',
     ];
 
     protected function casts(): array
     {
         return [
             'specs'          => 'array',
+            'specs_es'       => 'array',
             'in_stock'       => 'boolean',
             'price'          => 'decimal:2',
             'stock_quantity' => 'integer',

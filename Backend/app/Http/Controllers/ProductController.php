@@ -33,10 +33,15 @@ class ProductController extends Controller
             )
             ->when(
                 $filters['q'] ?? null,
+                // La recherche couvre les deux langues, quelle que soit celle
+                // demandee : une cliente qui tape « serum » doit trouver la
+                // fiche meme si seul le nom francais contient le mot.
                 fn ($query, $term) => $query->where(fn ($sub) => $sub
                     ->where('name', 'like', "%{$term}%")
+                    ->orWhere('name_es', 'like', "%{$term}%")
                     ->orWhere('code', 'like', "%{$term}%")
-                    ->orWhere('positioning', 'like', "%{$term}%"))
+                    ->orWhere('positioning', 'like', "%{$term}%")
+                    ->orWhere('positioning_es', 'like', "%{$term}%"))
             )
             ->orderBy('sort_order')
             ->orderBy('name')

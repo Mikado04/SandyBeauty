@@ -20,7 +20,7 @@ class ProductImageResource extends JsonResource
             // contrat promet que le stockage est invisible du front.
             'id' => $this->id,
             'url' => $this->url,
-            'alt' => $this->alt,
+            'alt' => $this->traduire('alt'),
             'is_primary' => $this->is_primary,
             'variant_id' => $this->product_variant_id,
         ];

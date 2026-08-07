@@ -40,7 +40,12 @@ class ProductRequest extends FormRequest
             //
             'category_id'    => [$required, 'integer', 'exists:categories,id'],
             'code'           => [$required, 'string', 'max:50', Rule::unique('products', 'code')->ignore($product)],
+            // `name` porte le francais, `name_es` l'espagnol. Seul le francais
+            // est exige : le contenu espagnol se saisit au fil de la traduction.
             'name'           => [$required, 'string', 'max:255'],
+            'name_es'        => ['nullable', 'string', 'max:255'],
+            'positioning_es' => ['nullable', 'string'],
+            'description_es' => ['nullable', 'string'],
             'slug'           => ['nullable', 'string', 'max:255', Rule::unique('products', 'slug')->ignore($product)],
             'format'         => ['nullable', 'string', 'max:255'],
             'pao_months'     => ['nullable', 'integer', 'min:0', 'max:120'],

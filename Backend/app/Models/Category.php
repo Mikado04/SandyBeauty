@@ -12,9 +12,12 @@ class Category extends Model
     /** @use HasFactory<\Database\Factories\CategoryFactory> */
     use HasFactory;
 
+    use Concerns\HasTranslations;
+
     protected $fillable = [
         'collection_id',
         'name',
+        'name_es',
         'slug',
         'icon',
         'products_count',

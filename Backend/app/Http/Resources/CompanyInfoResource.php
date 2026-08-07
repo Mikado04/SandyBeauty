@@ -16,13 +16,13 @@ class CompanyInfoResource extends JsonResource
     {
         return [
             'name' => $this->name,
-            'tagline' => $this->tagline,
+            'tagline' => $this->traduire('tagline'),
             'phone_1' => $this->phone_1,
             'phone_2' => $this->phone_2,
             'email' => $this->email,
             'website' => $this->website,
             'address' => $this->address,
-            'copyright' => $this->copyright,
+            'copyright' => $this->traduire('copyright'),
         ];
     }
 }

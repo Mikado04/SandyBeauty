@@ -25,7 +25,7 @@ class OrderFactory extends Factory
             'currency' => 'FCFA',
 
             'customer_name'    => fake()->name(),
-            'customer_phone'   => '+229 ' . fake()->numerify('## ## ## ##'),
+            'customer_phone'   => '+240 ' . fake()->numerify('## ## ## ##'),
             'customer_email'   => fake()->unique()->safeEmail(),
             'delivery_address' => fake()->address(),
             'notes'            => null,

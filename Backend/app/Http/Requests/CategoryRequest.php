@@ -32,6 +32,7 @@ class CategoryRequest extends FormRequest
         return [
             'collection_id' => [$required, 'integer', 'exists:collections,id'],
             'name'          => [$required, 'string', 'max:255'],
+            'name_es'       => ['nullable', 'string', 'max:255'],
             'slug'          => ['nullable', 'string', 'max:255', Rule::unique('categories', 'slug')->ignore($category)],
             'icon'          => ['nullable', 'string', 'max:10'],
             'sort_order'    => ['nullable', 'integer', 'min:0'],

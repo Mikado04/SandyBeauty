@@ -26,7 +26,9 @@ class CompanyInfoRequest extends FormRequest
 
         return [
             'name'      => [$existeDeja ? 'sometimes' : 'required', 'string', 'max:255'],
-            'tagline'   => ['nullable', 'string'],
+            'tagline'      => ['nullable', 'string'],
+            'tagline_es'   => ['nullable', 'string'],
+            'copyright_es' => ['nullable', 'string'],
             'phone_1'   => ['nullable', 'string', 'max:50'],
             'phone_2'   => ['nullable', 'string', 'max:50'],
             'email'     => ['nullable', 'email', 'max:255'],

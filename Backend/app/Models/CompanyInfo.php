@@ -12,7 +12,10 @@ class CompanyInfo extends Model
 
     protected $table = 'company_info';
 
+    use Concerns\HasTranslations;
+
     protected $fillable = [
-        'name', 'tagline', 'phone_1', 'phone_2', 'email', 'website', 'address', 'copyright',
+        'name', 'tagline', 'tagline_es', 'phone_1', 'phone_2', 'email', 'website', 'address',
+        'copyright', 'copyright_es',
     ];
 }

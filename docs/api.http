@@ -1,11 +1,61 @@
-@host = http://localhost:8000/api
+###############################################################################
+# Sandy Beauty — banc d'essai de l'API
+#
+# Utilisation dans VS Code : extension « REST Client » (humao.rest-client),
+# puis clic sur « Send Request » au-dessus de chaque requête.
+#
+# Prérequis : le serveur tourne.
+#     cd Backend && php artisan serve
+#
+# Les jetons sont récupérés automatiquement : lance d'abord les deux
+# connexions de la section 1, tout le reste s'enchaîne.
+###############################################################################
+
+# 127.0.0.1 et non localhost : sous Windows, « localhost » se résout d'abord en
+# IPv6 (::1) alors que `artisan serve` n'écoute qu'en IPv4. On obtient sinon un
+# « connexion impossible » trompeur, serveur pourtant démarré.
+@host = http://127.0.0.1:8000/api
+
+
+###############################################################################
+# 1. CONNEXIONS — à lancer en premier
+###############################################################################
+
+### Connexion administrateur
+# @name connexionAdmin
+POST {{host}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "email": "admin@sandybeauty.local",
+  "password": "password"
+}
+
+### Connexion client
+# @name connexionClient
+POST {{host}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password"
+}
+
+@admin = {{connexionAdmin.response.body.$.token}}
+@client = {{connexionClient.response.body.$.token}}
+
+
+###############################################################################
+# 2. CATALOGUE PUBLIC — aucune authentification
+###############################################################################
 
 ### Tous les produits
 GET {{host}}/products
 Accept: application/json
 
 ### Pagination — page 2, 5 par page
-
 GET {{host}}/products?per_page=5&page=2
 Accept: application/json
 
@@ -17,28 +67,42 @@ Accept: application/json
 GET {{host}}/products?collection=sandy-natur
 Accept: application/json
 
-### Recherche plein texte
-GET {{host}}/products?q=gel
+### Recherche — insensible aux accents sur MySQL, « serum » trouve « Sérum »
+GET {{host}}/products?q=serum
 Accept: application/json
 
-### Fiche produit — avec variantes et images
+### Fiche produit par identifiant
 GET {{host}}/products/1
 Accept: application/json
 
-### 404 attendu
-GET {{host}}/products/9999
+### Fiche produit par slug — même réponse que ci-dessus
+GET {{host}}/products/gel-facial-bella-ecuatoguineana
 Accept: application/json
 
-### 422 attendu — per_page dépasse 100
-GET {{host}}/products?per_page=999
+### Langue — espagnol par défaut, rien à demander
+GET {{host}}/products/1
+Accept: application/json
+
+### Langue — français forcé par le paramètre
+GET {{host}}/products/1?lang=fr
+Accept: application/json
+
+### Langue — via l'en-tête du navigateur
+GET {{host}}/products/1
+Accept: application/json
+Accept-Language: fr
+
+### Langue — le paramètre l'emporte sur l'en-tête
+GET {{host}}/products/1?lang=es
+Accept: application/json
+Accept-Language: fr
+
+### Langue inconnue — retombe sur l'espagnol, sans erreur
+GET {{host}}/products/1?lang=de
 Accept: application/json
 
 ### Collections
 GET {{host}}/collections
-Accept: application/json
-
-### Catégories
-GET {{host}}/categories
 Accept: application/json
 
 ### Catégories d'une collection
@@ -49,3 +113,302 @@ Accept: application/json
 GET {{host}}/company-info
 Accept: application/json
 
+
+###############################################################################
+# 3. RENDRE UN ARTICLE VENDABLE
+#
+# Aucun produit n'a de prix de vente : `orderable` vaut false partout et la
+# section 5 échouerait. Ces deux requêtes règlent le problème.
+###############################################################################
+
+### Prix et stock sur le produit 1
+PUT {{host}}/admin/products/1
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "price": 15000,
+  "stock_quantity": 10
+}
+
+### Prix et stock sur sa déclinaison 1 — prime sur celui du produit
+PUT {{host}}/admin/variants/1
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "price": 18000,
+  "stock_quantity": 4
+}
+
+### Vérification : orderable passe à true, stock_quantity visible en admin
+GET {{host}}/products/1
+Authorization: Bearer {{admin}}
+Accept: application/json
+
+### Le même appel sans jeton : stock_quantity absent
+GET {{host}}/products/1
+Accept: application/json
+
+
+###############################################################################
+# 4. ADMINISTRATION DU CATALOGUE
+###############################################################################
+
+### Créer une collection
+# @name nouvelleCollection
+POST {{host}}/admin/collections
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Collection d'essai",
+  "positioning": "Pour tester l'API"
+}
+
+@collectionId = {{nouvelleCollection.response.body.$.data.id}}
+
+### Créer une catégorie dans cette collection
+# @name nouvelleCategorie
+POST {{host}}/admin/categories
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "collection_id": {{collectionId}},
+  "name": "Catégorie d'essai",
+  "icon": "🧪"
+}
+
+@categorieId = {{nouvelleCategorie.response.body.$.data.id}}
+
+### Créer un produit vendable
+# @name nouveauProduit
+POST {{host}}/admin/products
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "category_id": {{categorieId}},
+  "code": "TEST-001",
+  "name": "Produit d'essai",
+  "format": "50 ml",
+  "price": 9500,
+  "stock_quantity": 20,
+  "description": "Créé depuis le banc d'essai."
+}
+
+@produitId = {{nouveauProduit.response.body.$.data.id}}
+
+### Modification partielle — les autres champs restent intacts
+PUT {{host}}/admin/products/{{produitId}}
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Produit d'essai renommé"
+}
+
+### Ajouter une déclinaison
+POST {{host}}/admin/products/{{produitId}}/variants
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "variant_name": "Parfum vanille",
+  "price": 11000,
+  "stock_quantity": 5,
+  "specs": {
+    "type_peau": "Sensible",
+    "benefice_cle": "Apaisant"
+  }
+}
+
+### Envoyer une image — multipart, remplace le chemin par un vrai fichier
+POST {{host}}/admin/products/{{produitId}}/images
+Authorization: Bearer {{admin}}
+Accept: application/json
+Content-Type: multipart/form-data; boundary=----Limite
+
+------Limite
+Content-Disposition: form-data; name="image"; filename="visuel.jpg"
+Content-Type: image/jpeg
+
+< ../Frontend/src/assets/hero.png
+------Limite
+Content-Disposition: form-data; name="alt"
+
+Visuel du produit d'essai
+------Limite--
+
+### Modifier les infos société — singleton, toujours 200
+PUT {{host}}/admin/company-info
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "tagline": "La beauté au naturel"
+}
+
+
+###############################################################################
+# 5. COMMANDES — côté client
+###############################################################################
+
+### Passer commande — la section 3 doit avoir été jouée
+# @name nouvelleCommande
+POST {{host}}/orders
+Authorization: Bearer {{client}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "items": [
+    { "product_id": 1, "product_variant_id": 1, "quantity": 2 }
+  ],
+  "customer_phone": "+240 01 02 03 04",
+  "delivery_address": "Malabo II, Buena Esperanza",
+  "notes": "Livraison en matinée si possible"
+}
+
+@commandeId = {{nouvelleCommande.response.body.$.data.id}}
+
+### Mes commandes
+GET {{host}}/orders
+Authorization: Bearer {{client}}
+Accept: application/json
+
+### Le détail d'une commande
+GET {{host}}/orders/{{commandeId}}
+Authorization: Bearer {{client}}
+Accept: application/json
+
+
+###############################################################################
+# 6. COMMANDES — côté administration
+###############################################################################
+
+### Toutes les commandes
+GET {{host}}/admin/orders
+Authorization: Bearer {{admin}}
+Accept: application/json
+
+### Filtrer par statut
+GET {{host}}/admin/orders?status=pending
+Authorization: Bearer {{admin}}
+Accept: application/json
+
+### Rechercher par référence, nom ou téléphone
+GET {{host}}/admin/orders?q=Malabo
+Authorization: Bearer {{admin}}
+Accept: application/json
+
+### Confirmer
+PUT {{host}}/admin/orders/{{commandeId}}
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+Accept: application/json
+
+{ "status": "confirmed" }
+
+### Annuler — le stock est rendu au catalogue
+PUT {{host}}/admin/orders/{{commandeId}}
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+Accept: application/json
+
+{ "status": "cancelled" }
+
+
+###############################################################################
+# 7. COMPTES
+###############################################################################
+
+### Créer un compte
+POST {{host}}/auth/register
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Nouveau Client",
+  "email": "nouveau@example.test",
+  "password": "MotDePasse123!",
+  "password_confirmation": "MotDePasse123!"
+}
+
+### Utilisateur courant
+GET {{host}}/auth/me
+Authorization: Bearer {{client}}
+Accept: application/json
+
+### Mot de passe oublié — le lien part dans storage/logs/laravel.log
+POST {{host}}/auth/forgot-password
+Content-Type: application/json
+Accept: application/json
+
+{ "email": "test@example.com" }
+
+### Déconnexion — révoque le jeton utilisé
+POST {{host}}/auth/logout
+Authorization: Bearer {{client}}
+Accept: application/json
+
+
+###############################################################################
+# 8. CAS D'ERREUR — à vérifier aussi
+###############################################################################
+
+### 401 — écriture sans jeton
+POST {{host}}/admin/products
+Content-Type: application/json
+Accept: application/json
+
+{ "name": "Tentative" }
+
+### 403 — un client sur une route d'administration
+POST {{host}}/admin/products
+Authorization: Bearer {{client}}
+Content-Type: application/json
+Accept: application/json
+
+{ "name": "Tentative" }
+
+### 404 — produit inexistant
+GET {{host}}/products/9999
+Accept: application/json
+
+### 422 — per_page dépasse 100
+GET {{host}}/products?per_page=999
+Accept: application/json
+
+### 422 — commander un article sans prix de vente
+POST {{host}}/orders
+Authorization: Bearer {{client}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "items": [ { "product_id": 2, "product_variant_id": 5, "quantity": 1 } ],
+  "customer_phone": "+240 01 02 03 04",
+  "delivery_address": "Malabo II, Buena Esperanza"
+}
+
+### 422 — quantité supérieure au stock disponible
+POST {{host}}/orders
+Authorization: Bearer {{client}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "items": [ { "product_id": 1, "product_variant_id": 1, "quantity": 99 } ],
+  "customer_phone": "+240 01 02 03 04",
+  "delivery_address": "Malabo II, Buena Esperanza"
+}

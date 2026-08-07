@@ -3,19 +3,27 @@
         {
             "id": 1,
             "name": "Collection Bella Ecuatoguineana",
+            "name_es": null,
             "slug": "bella-ecuatoguineana",
             "positioning": "Luxe, exclusivité et haute efficacité. Formulations brevetées à base d'ingrédients autochtones de Guinée Équatoriale.",
+            "positioning_es": null,
             "packaging": "Verre émeraude + finitions dorées",
+            "packaging_es": null,
             "price_positioning": null,
+            "price_positioning_es": null,
             "sort_order": 1
         },
         {
             "id": 2,
             "name": "Collection Sandy Natur",
+            "name_es": null,
             "slug": "sandy-natur",
             "positioning": "Soin quotidien, naturel et efficace. Ingrédients traditionnels pour une routine beauté accessible.",
+            "positioning_es": null,
             "packaging": "PETG recyclable + détails dorés",
+            "packaging_es": null,
             "price_positioning": null,
+            "price_positioning_es": null,
             "sort_order": 2
         }
     ],
@@ -24,6 +32,7 @@
             "id": 1,
             "collection_id": 1,
             "name": "Visage",
+            "name_es": null,
             "slug": "bella-ecuatoguineana-visage",
             "icon": "🧴",
             "products_count": 6,
@@ -33,6 +42,7 @@
             "id": 2,
             "collection_id": 1,
             "name": "Corps",
+            "name_es": null,
             "slug": "bella-ecuatoguineana-corps",
             "icon": "🧴",
             "products_count": 4,
@@ -42,6 +52,7 @@
             "id": 3,
             "collection_id": 1,
             "name": "Capillaire",
+            "name_es": null,
             "slug": "bella-ecuatoguineana-capillaire",
             "icon": "🧴",
             "products_count": 3,
@@ -51,6 +62,7 @@
             "id": 4,
             "collection_id": 1,
             "name": "Savons",
+            "name_es": null,
             "slug": "bella-ecuatoguineana-savons",
             "icon": "🧼",
             "products_count": 4,
@@ -60,6 +72,7 @@
             "id": 5,
             "collection_id": 1,
             "name": "Huiles",
+            "name_es": null,
             "slug": "bella-ecuatoguineana-huiles",
             "icon": "🧴",
             "products_count": 2,
@@ -69,6 +82,7 @@
             "id": 6,
             "collection_id": 1,
             "name": "Essentiels",
+            "name_es": null,
             "slug": "bella-ecuatoguineana-essentiels",
             "icon": "🌿",
             "products_count": 5,
@@ -78,6 +92,7 @@
             "id": 7,
             "collection_id": 2,
             "name": "Visage",
+            "name_es": null,
             "slug": "sandy-natur-visage",
             "icon": "🧴",
             "products_count": 5,
@@ -87,6 +102,7 @@
             "id": 8,
             "collection_id": 2,
             "name": "Corps",
+            "name_es": null,
             "slug": "sandy-natur-corps",
             "icon": "🧴",
             "products_count": 3,
@@ -96,6 +112,7 @@
             "id": 9,
             "collection_id": 2,
             "name": "Capillaire",
+            "name_es": null,
             "slug": "sandy-natur-capillaire",
             "icon": "🧴",
             "products_count": 2,
@@ -105,6 +122,7 @@
             "id": 10,
             "collection_id": 2,
             "name": "Savons",
+            "name_es": null,
             "slug": "sandy-natur-savons",
             "icon": "🧼",
             "products_count": 4,
@@ -118,14 +136,19 @@
             "code": "BEF-001",
             "slug": "gel-facial-bella-ecuatoguineana",
             "name": "Gel Facial",
+            "name_es": null,
             "format": "Flacon airless 100 ml",
             "pao_months": 6,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Nettoyant facial purifiant et équilibrant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -134,14 +157,19 @@
             "code": "BEF-002",
             "slug": "creme-facial-bella-ecuatoguineana",
             "name": "Crème Facial",
+            "name_es": null,
             "format": "Pot en verre émeraude 50 ml + couvercle doré",
             "pao_months": 6,
             "price_min": "25000.00",
             "price_max": "30000.00",
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Crème faciale nourrissante et régénérante",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -150,14 +178,19 @@
             "code": "BEF-003",
             "slug": "serum-facial",
             "name": "Sérum Facial",
+            "name_es": null,
             "format": "Flacon en verre ambré avec compte-gouttes 30 ml",
             "pao_months": 6,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Concentré facial régénérant haute puissance",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -166,14 +199,19 @@
             "code": "BEF-004",
             "slug": "eau-micellaire-bella-ecuatoguineana",
             "name": "Eau Micellaire",
+            "name_es": null,
             "format": "Flacon PETG 200 ml avec bouchon flip-top",
             "pao_months": 6,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Eau nettoyante et adoucissante sans rinçage",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -182,14 +220,19 @@
             "code": "BEF-005",
             "slug": "baume-a-levres-protecteur-bella-ecuatoguineana",
             "name": "Baume à Lèvres Protecteur",
+            "name_es": null,
             "format": "Stick tube 10 g (corps émeraude + capuchon doré)",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Protecteur labial nourrissant avec SPF naturel",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -198,14 +241,19 @@
             "code": "BEF-006",
             "slug": "brume-faciale-bella-ecuatoguineana",
             "name": "Brume Faciale",
+            "name_es": null,
             "format": "Flacon vaporisateur 100 ml (verre émeraude + atomiseur doré)",
             "pao_months": 6,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Spray hydratant et rafraîchissant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 6
         },
         {
@@ -214,14 +262,19 @@
             "code": "BEC-001",
             "slug": "gel-douche-bella-ecuatoguineana",
             "name": "Gel Douche",
+            "name_es": null,
             "format": "Flacon PETG 500 ml avec doseur flip-top",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Gel douche hydratant et nourrissant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -230,14 +283,19 @@
             "code": "BEC-002",
             "slug": "creme-corps-bella-ecuatoguineana",
             "name": "Crème Corps",
+            "name_es": null,
             "format": "Pot en verre émeraude 500 ml + couvercle doré",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Crème corporelle hydratante et nourrissante",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -246,14 +304,19 @@
             "code": "BEC-003",
             "slug": "gommage-corps-bella-ecuatoguineana",
             "name": "Gommage Corps",
+            "name_es": null,
             "format": "Pot en verre émeraude 200 ml (large ouverture) + couvercle doré",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Gommage corporel renouvelant et purifiant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -262,14 +325,19 @@
             "code": "BEC-004",
             "slug": "serum-corps-huiles-essentielles",
             "name": "Sérum Corps (Huiles Essentielles)",
+            "name_es": null,
             "format": "Flacon en verre foncé avec compte-gouttes 100 ml",
             "pao_months": 12,
             "price_min": "22000.00",
             "price_max": "28000.00",
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Sérum corporel nourrissant et réparateur",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -278,14 +346,19 @@
             "code": "BEC-001-DUAL",
             "slug": "gel-douche-usage-double-bella-ecuatoguineana",
             "name": "Gel Douche (Usage Double)",
+            "name_es": null,
             "format": "Flacon PETG 250 ml avec doseur flip-top",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Gel corps et shampoing doux 2 en 1",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -294,14 +367,19 @@
             "code": "BEC-004-CAP",
             "slug": "serum-corps-usage-capillaire",
             "name": "Sérum Corps (Usage Capillaire)",
+            "name_es": null,
             "format": "Flacon en verre foncé avec compte-gouttes 100 ml",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Sérum pour pointes et cuir chevelu",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -310,14 +388,19 @@
             "code": "BEA-001-CAP",
             "slug": "huile-de-massage-usage-capillaire-bella-ecuatoguineana",
             "name": "Huile de Massage (Usage Capillaire)",
+            "name_es": null,
             "format": "Flacon en verre foncé 100 ml avec doseur",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Huile stimulante pour cuir chevelu",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -326,14 +409,19 @@
             "code": "BEJ-001",
             "slug": "savon-corps-bella-ecuatoguineana",
             "name": "Savon Corps",
+            "name_es": null,
             "format": "Emballage papier kraft + sceau doré (125 g)",
             "pao_months": 24,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Savon corporel doux et nourrissant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -342,14 +430,19 @@
             "code": "BEJ-002",
             "slug": "epices-en-poudre-bella-ecuatoguineana",
             "name": "Épices en Poudre",
+            "name_es": null,
             "format": "Flacon en verre émeraude 100 g avec bouchon saupoudreur",
             "pao_months": 24,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Poudre purifiante et énergisante pour le bain",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -358,14 +451,19 @@
             "code": "BEJ-003",
             "slug": "sel-de-bain-bella-ecuatoguineana",
             "name": "Sel de Bain",
+            "name_es": null,
             "format": "Sachet papier kraft refermable 500 g",
             "pao_months": 24,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Sel marin relaxant et détoxifiant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -374,14 +472,19 @@
             "code": "BEJ-004",
             "slug": "bombes-de-bain-bella-ecuatoguineana",
             "name": "Bombes de Bain",
+            "name_es": null,
             "format": "Boîte en carton avec fenêtre circulaire (3 unités)",
             "pao_months": 24,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Bombes effervescentes et aromatiques",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -390,14 +493,19 @@
             "code": "BEA-001",
             "slug": "huile-de-massage",
             "name": "Huile de Massage",
+            "name_es": null,
             "format": "Flacon en verre foncé 200 ml avec pompe",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Huile relaxante et apaisante",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -406,14 +514,19 @@
             "code": "BEE-001",
             "slug": "gel-intime",
             "name": "Gel Intime",
+            "name_es": null,
             "format": "Flacon PETG opaque 150 ml avec pompe",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Gel d'hygiène intime doux et protecteur",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -422,14 +535,19 @@
             "code": "BEE-002",
             "slug": "gel-mains",
             "name": "Gel Mains",
+            "name_es": null,
             "format": "Flacon PETG 75 ml avec doseur",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Gel mains hydratant et protecteur",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -438,14 +556,19 @@
             "code": "BEE-003",
             "slug": "creme-mains",
             "name": "Crème Mains",
+            "name_es": null,
             "format": "Tube flexible 75 ml",
             "pao_months": 12,
             "price_min": "7000.00",
             "price_max": "9000.00",
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Crème mains réparatrice et protectrice",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -454,14 +577,19 @@
             "code": "BEE-004",
             "slug": "fragrance-parfum",
             "name": "Fragrance/Parfum",
+            "name_es": null,
             "format": "Flacon en verre émeraude 50 ml + atomiseur doré",
             "pao_months": 24,
             "price_min": "30000.00",
             "price_max": "40000.00",
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Extrait aromatique exclusif",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -470,14 +598,19 @@
             "code": "BEE-005",
             "slug": "bougie-parfumee",
             "name": "Bougie Parfumée",
+            "name_es": null,
             "format": "Pot en verre transparent 200 g + couvercle métallique doré",
             "pao_months": 24,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Bougie parfumée artisanale",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -486,14 +619,19 @@
             "code": "SNF-001",
             "slug": "gel-facial-sandy-natur",
             "name": "Gel Facial",
+            "name_es": null,
             "format": "Flacon PETG 100 ml avec pompe",
             "pao_months": 6,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Nettoyant facial doux pour le quotidien",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -502,14 +640,19 @@
             "code": "SNF-002",
             "slug": "creme-facial-sandy-natur",
             "name": "Crème Facial",
+            "name_es": null,
             "format": "Pot PETG 50 ml avec couvercle",
             "pao_months": 6,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Crème faciale nourrissante quotidienne",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -518,14 +661,19 @@
             "code": "SNF-003",
             "slug": "eau-micellaire-sandy-natur",
             "name": "Eau Micellaire",
+            "name_es": null,
             "format": "Flacon PETG 200 ml",
             "pao_months": 6,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Eau nettoyante douce",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -534,14 +682,19 @@
             "code": "SNF-004",
             "slug": "baume-a-levres-protecteur-sandy-natur",
             "name": "Baume à Lèvres Protecteur",
+            "name_es": null,
             "format": "Stick tube 10 g",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Protecteur labial nourrissant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -550,14 +703,19 @@
             "code": "SNF-005",
             "slug": "brume-faciale-sandy-natur",
             "name": "Brume Faciale",
+            "name_es": null,
             "format": "Flacon vaporisateur 100 ml",
             "pao_months": 6,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Spray hydratant et rafraîchissant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -566,14 +724,19 @@
             "code": "SNC-001",
             "slug": "gel-douche-sandy-natur",
             "name": "Gel Douche",
+            "name_es": null,
             "format": "Flacon PETG 250 ml avec doseur flip-top",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Gel douche hydratant et nourrissant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -582,14 +745,19 @@
             "code": "SNC-002",
             "slug": "creme-corps-sandy-natur",
             "name": "Crème Corps",
+            "name_es": null,
             "format": "Pot PETG 200 ml",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Crème corporelle hydratante et nourrissante",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -598,14 +766,19 @@
             "code": "SNC-003",
             "slug": "gommage-corps-sandy-natur",
             "name": "Gommage Corps",
+            "name_es": null,
             "format": "Pot PETG 200 ml",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Gommage corporel renouvelant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -614,14 +787,19 @@
             "code": "SNC-001-DUAL",
             "slug": "gel-douche-usage-double-sandy-natur",
             "name": "Gel Douche (Usage Double)",
+            "name_es": null,
             "format": "Flacon PETG 250 ml",
             "pao_months": 12,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Gel corps et shampoing doux 2 en 1",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -630,14 +808,19 @@
             "code": "SNA-001-CAP",
             "slug": "huile-de-massage-usage-capillaire-sandy-natur",
             "name": "Huile de Massage (Usage Capillaire)",
+            "name_es": null,
             "format": "Flacon en verre foncé 100 ml",
             "pao_months": 12,
             "price_min": "10000.00",
             "price_max": "14000.00",
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Huile nourrissante pour cheveux",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -646,14 +829,19 @@
             "code": "SNJ-001",
             "slug": "savon-corps-sandy-natur",
             "name": "Savon Corps",
+            "name_es": null,
             "format": "Emballage papier kraft (150 g)",
             "pao_months": 24,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Savon corporel doux et nourrissant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -662,14 +850,19 @@
             "code": "SNJ-002",
             "slug": "epices-en-poudre-sandy-natur",
             "name": "Épices en Poudre",
+            "name_es": null,
             "format": "Flacon PETG 100 g",
             "pao_months": 24,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Poudre purifiante pour le bain",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -678,14 +871,19 @@
             "code": "SNJ-003",
             "slug": "sel-de-bain-sandy-natur",
             "name": "Sel de Bain",
+            "name_es": null,
             "format": "Sachet kraft refermable 500 g",
             "pao_months": 24,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Sel marin relaxant",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -694,14 +892,19 @@
             "code": "SNJ-004",
             "slug": "bombes-de-bain-sandy-natur",
             "name": "Bombes de Bain",
+            "name_es": null,
             "format": "Boîte en carton (3 unités)",
             "pao_months": 24,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "price_currency": "FCFA",
             "positioning": "Bombes effervescentes",
+            "positioning_es": null,
             "description": null,
+            "description_es": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         }
     ],
@@ -711,14 +914,19 @@
             "product_id": 1,
             "variant_code": null,
             "variant_name": "Sandy Centella",
+            "variant_name_es": null,
             "formulation": "Centella asiatica",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Réactive",
                 "benefice_cle": "Apaisant, anti-rougeurs, régénérant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -726,14 +934,19 @@
             "product_id": 1,
             "variant_code": null,
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe vera + extraits",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types / Déshydratée",
                 "benefice_cle": "Hydratant, réparateur, rafraîchissant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -741,14 +954,19 @@
             "product_id": 1,
             "variant_code": null,
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Pétales de rose",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sèche / Mature",
                 "benefice_cle": "Adoucissant, nourrissant, aromatique"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -756,14 +974,19 @@
             "product_id": 1,
             "variant_code": null,
             "variant_name": "Sandy Whitey",
+            "variant_name_es": null,
             "formulation": "Riz",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mixte / Terne",
                 "benefice_cle": "Illuminateur, unifiant, matifiant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -771,14 +994,19 @@
             "product_id": 2,
             "variant_code": null,
             "variant_name": "Sandy Antimarcas",
+            "variant_name_es": null,
             "formulation": "Café",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mature / Avec rides",
                 "benefice_cle": "Anti-âge, raffermissant, tenseur"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -786,14 +1014,19 @@
             "product_id": 2,
             "variant_code": null,
             "variant_name": "Sandy Centella",
+            "variant_name_es": null,
             "formulation": "Centella asiatica",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Réactive",
                 "benefice_cle": "Apaisant, régénérant, protecteur"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -801,14 +1034,19 @@
             "product_id": 2,
             "variant_code": null,
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Pétales de rose",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sèche / Déshydratée",
                 "benefice_cle": "Adoucissant, nourrissant, aromatique"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -816,14 +1054,19 @@
             "product_id": 2,
             "variant_code": null,
             "variant_name": "Sandy Carotone",
+            "variant_name_es": null,
             "formulation": "Carotte",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Terne / Sans éclat",
                 "benefice_cle": "Illuminateur, nourrissant, revitalisant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -831,14 +1074,19 @@
             "product_id": 3,
             "variant_code": null,
             "variant_name": "Sandy Antimarcas",
+            "variant_name_es": null,
             "formulation": "Café",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mature / Avec taches",
                 "benefice_cle": "Raffermissant, anti-âge, illuminateur"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -846,14 +1094,19 @@
             "product_id": 3,
             "variant_code": null,
             "variant_name": "Sandy Centella",
+            "variant_name_es": null,
             "formulation": "Centella asiatica",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Abîmée",
                 "benefice_cle": "Régénérant, apaisant, réparateur"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -861,14 +1114,19 @@
             "product_id": 3,
             "variant_code": null,
             "variant_name": "Sandy Papaya",
+            "variant_name_es": null,
             "formulation": "Papaye",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Terne / Sans éclat",
                 "benefice_cle": "Illuminateur, renouvellement cellulaire"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -876,14 +1134,19 @@
             "product_id": 3,
             "variant_code": null,
             "variant_name": "Sandy Whitey",
+            "variant_name_es": null,
             "formulation": "Riz",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mixte / Avec taches",
                 "benefice_cle": "Unifiant, illuminateur, antioxydant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -891,14 +1154,19 @@
             "product_id": 4,
             "variant_code": null,
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe vera + micelles",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_cle": "Hydratant, apaisant, nettoyant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -906,14 +1174,19 @@
             "product_id": 4,
             "variant_code": null,
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Pétales de rose + micelles",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sèche / Sensible",
                 "benefice_cle": "Adoucissant, nourrissant, aromatique"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -921,14 +1194,19 @@
             "product_id": 4,
             "variant_code": null,
             "variant_name": "Sandy Centella",
+            "variant_name_es": null,
             "formulation": "Centella + micelles",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Réactive / Sensible",
                 "benefice_cle": "Apaisant, réparateur, nettoyant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -936,14 +1214,19 @@
             "product_id": 5,
             "variant_code": null,
             "variant_name": "Sandy Honey",
+            "variant_name_es": null,
             "formulation": "Miel + beurre",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Nourrissant, réparateur, protecteur",
                 "finition": "Brillance naturelle"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -951,14 +1234,19 @@
             "product_id": 5,
             "variant_code": null,
             "variant_name": "Sandy Shea Butter",
+            "variant_name_es": null,
             "formulation": "Karité + beurre",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Protecteur, régénérant, hydratant",
                 "finition": "Mat"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -966,14 +1254,19 @@
             "product_id": 5,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Lait de coco + beurre",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Hydratant, adoucissant, nourrissant",
                 "finition": "Brillance subtile"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -981,14 +1274,19 @@
             "product_id": 6,
             "variant_code": null,
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe vera",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_cle": "Hydratant, rafraîchissant, apaisant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -996,14 +1294,19 @@
             "product_id": 6,
             "variant_code": null,
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Eau de rose",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sèche / Sensible",
                 "benefice_cle": "Adoucissant, aromatique, apaisant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1011,14 +1314,19 @@
             "product_id": 6,
             "variant_code": null,
             "variant_name": "Sandy Centella",
+            "variant_name_es": null,
             "formulation": "Centella + aloe",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Réactive",
                 "benefice_cle": "Apaisant, régénérant, rafraîchissant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -1026,15 +1334,20 @@
             "product_id": 7,
             "variant_code": null,
             "variant_name": "Sandy Papaya",
+            "variant_name_es": null,
             "formulation": "Papaye + coco",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_cle": "Exfoliant doux, illuminateur",
                 "arome": "Tropical"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -1042,15 +1355,20 @@
             "product_id": 7,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Lait de coco",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sèche / Sensible",
                 "benefice_cle": "Hydratant, adoucissant",
                 "arome": "Coco doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1058,15 +1376,20 @@
             "product_id": 7,
             "variant_code": null,
             "variant_name": "Sandy Moringa",
+            "variant_name_es": null,
             "formulation": "Moringa",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Mixte",
                 "benefice_cle": "Nourrissant, antioxydant",
                 "arome": "Herbacé"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -1074,15 +1397,20 @@
             "product_id": 7,
             "variant_code": null,
             "variant_name": "Sandy Neem",
+            "variant_name_es": null,
             "formulation": "Neem + aloe",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Grasse / Avec imperfections",
                 "benefice_cle": "Purifiant, antibactérien",
                 "arome": "Terreux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -1090,15 +1418,20 @@
             "product_id": 7,
             "variant_code": null,
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe vera + coco",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Sèche",
                 "benefice_cle": "Apaisant, hydratant",
                 "arome": "Frais"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -1106,15 +1439,20 @@
             "product_id": 8,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Lait de coco",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types / Sèche",
                 "benefice_cle": "Hydratant, nourrissant, adoucissant",
                 "texture": "Crème légère"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -1122,15 +1460,20 @@
             "product_id": 8,
             "variant_code": null,
             "variant_name": "Sandy Shea Butter",
+            "variant_name_es": null,
             "formulation": "Karité + coco",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Très sèche / Gercée",
                 "benefice_cle": "Régénérant, protecteur, nourrissant",
                 "texture": "Crème riche"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1138,15 +1481,20 @@
             "product_id": 8,
             "variant_code": null,
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe + coco",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Normale",
                 "benefice_cle": "Apaisant, hydratant, rafraîchissant",
                 "texture": "Crème fluide"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -1154,15 +1502,20 @@
             "product_id": 8,
             "variant_code": null,
             "variant_name": "Sandy Papaya",
+            "variant_name_es": null,
             "formulation": "Papaye + karité",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Terne / Sans éclat",
                 "benefice_cle": "Illuminateur, nourrissant, renouvelant",
                 "texture": "Crème douce"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -1170,15 +1523,20 @@
             "product_id": 9,
             "variant_code": null,
             "variant_name": "Sandy Papaya",
+            "variant_name_es": null,
             "formulation": "Papaye enzymatique",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_cle": "Renouvellement cellulaire, illuminateur",
                 "type_exfoliation": "Enzymatique"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -1186,15 +1544,20 @@
             "product_id": 9,
             "variant_code": null,
             "variant_name": "Sandy Coffee",
+            "variant_name_es": null,
             "formulation": "Café moulu + karité",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Grasse",
                 "benefice_cle": "Purifiant, raffermissant",
                 "type_exfoliation": "Mécanique"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1202,15 +1565,20 @@
             "product_id": 9,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Coco + sucre",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sèche / Sensible",
                 "benefice_cle": "Nourrissant, adoucissant",
                 "type_exfoliation": "Mécanique douce"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -1218,15 +1586,20 @@
             "product_id": 9,
             "variant_code": null,
             "variant_name": "Sandy Kete-Kete",
+            "variant_name_es": null,
             "formulation": "Senna Alata + aloe",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Avec imperfections",
                 "benefice_cle": "Purifiant, traditionnel",
                 "type_exfoliation": "Naturelle"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -1234,15 +1607,20 @@
             "product_id": 10,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Huile de coco + huiles essentielles",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_cle": "Nourrissant, adoucissant, hydratant",
                 "arome": "Coco sucré"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -1250,15 +1628,20 @@
             "product_id": 10,
             "variant_code": null,
             "variant_name": "Sandy Moringa",
+            "variant_name_es": null,
             "formulation": "Huile de moringa + huiles essentielles",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Grasse",
                 "benefice_cle": "Antioxydant, nourrissant, purifiant",
                 "arome": "Herbacé"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1266,15 +1649,20 @@
             "product_id": 10,
             "variant_code": null,
             "variant_name": "Sandy Neem",
+            "variant_name_es": null,
             "formulation": "Huile de neem + huiles essentielles",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Grasse / Avec imperfections",
                 "benefice_cle": "Purifiant, antibactérien, apaisant",
                 "arome": "Terreux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -1282,15 +1670,20 @@
             "product_id": 10,
             "variant_code": null,
             "variant_name": "Sandy Relax",
+            "variant_name_es": null,
             "formulation": "Camomille + huiles essentielles",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Sèche",
                 "benefice_cle": "Apaisant, relaxant, adoucissant",
                 "arome": "Floral"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -1298,14 +1691,19 @@
             "product_id": 11,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Lait de coco",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Sec / Abîmé",
                 "benefice_cle": "Nourrissant, adoucissant, réparateur"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -1313,14 +1711,19 @@
             "product_id": 11,
             "variant_code": null,
             "variant_name": "Sandy Moringa",
+            "variant_name_es": null,
             "formulation": "Moringa",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Normal / Gras",
                 "benefice_cle": "Purifiant, nourrissant, fortifiant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1328,14 +1731,19 @@
             "product_id": 11,
             "variant_code": null,
             "variant_name": "Sandy Neem",
+            "variant_name_es": null,
             "formulation": "Neem",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Avec pellicules",
                 "benefice_cle": "Purifiant, antibactérien, apaisant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -1343,15 +1751,20 @@
             "product_id": 12,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Huile de coco",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Sec / Abîmé",
                 "benefice_cle": "Nourrit les pointes, répare, apporte de la brillance",
                 "application": "Pointes et longueurs"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -1359,15 +1772,20 @@
             "product_id": 12,
             "variant_code": null,
             "variant_name": "Sandy Moringa",
+            "variant_name_es": null,
             "formulation": "Huile de moringa",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Normal / Fragile",
                 "benefice_cle": "Fortifie, nourrit, prévient la chute",
                 "application": "Cuir chevelu"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1375,15 +1793,20 @@
             "product_id": 13,
             "variant_code": null,
             "variant_name": "Sandy Relax",
+            "variant_name_es": null,
             "formulation": "Camomille + romarin",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Sensible / Fin",
                 "benefice_cle": "Apaisant, stimulant, relaxant",
                 "arome": "Floral doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -1391,15 +1814,20 @@
             "product_id": 13,
             "variant_code": null,
             "variant_name": "Sandy Rosemary",
+            "variant_name_es": null,
             "formulation": "Romarin + coco",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Normal / Avec chute",
                 "benefice_cle": "Stimulant, fortifiant, tonifiant",
                 "arome": "Herbacé"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1407,15 +1835,20 @@
             "product_id": 13,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Coco + huiles essentielles",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Sec / Abîmé",
                 "benefice_cle": "Nourrissant, réparateur, hydratant",
                 "arome": "Coco"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -1423,15 +1856,20 @@
             "product_id": 14,
             "variant_code": "BE-J-01",
             "variant_name": "Sandy Lufa",
+            "variant_name_es": null,
             "formulation": "Éponge végétale",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Mixte",
                 "benefice_cle": "Exfoliant Naturel",
                 "arome": "Neutre"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -1439,15 +1877,20 @@
             "product_id": 14,
             "variant_code": "BE-J-02",
             "variant_name": "Sandy Naranja",
+            "variant_name_es": null,
             "formulation": "Orange",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Terne",
                 "benefice_cle": "Revitalisant",
                 "arome": "Agrumes frais"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1455,15 +1898,20 @@
             "product_id": 14,
             "variant_code": "BE-J-03",
             "variant_name": "Sandy Idjabe",
+            "variant_name_es": null,
             "formulation": "Plante autochtone",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_cle": "Purifiant Traditionnel",
                 "arome": "Herbacé"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -1471,15 +1919,20 @@
             "product_id": 14,
             "variant_code": "BE-J-04",
             "variant_name": "Sandy Contriti",
+            "variant_name_es": null,
             "formulation": "Extrait traditionnel",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mature",
                 "benefice_cle": "Régénérant",
                 "arome": "Terreux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -1487,15 +1940,20 @@
             "product_id": 14,
             "variant_code": "BE-J-05",
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Lait de coco",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sèche / Tous types",
                 "benefice_cle": "Hydratant Intense",
                 "arome": "Coco doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -1503,15 +1961,20 @@
             "product_id": 14,
             "variant_code": "BE-J-06",
             "variant_name": "Sandy Cocomiel",
+            "variant_name_es": null,
             "formulation": "Coco + Miel",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sèche / Abîmée",
                 "benefice_cle": "Nourrissant Réparateur",
                 "arome": "Coco sucré"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 6
         },
         {
@@ -1519,15 +1982,20 @@
             "product_id": 14,
             "variant_code": "BE-J-07",
             "variant_name": "Sandy Piia",
+            "variant_name_es": null,
             "formulation": "Avocat",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Très sèche",
                 "benefice_cle": "Régénérant Nourrissant",
                 "arome": "Doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 7
         },
         {
@@ -1535,15 +2003,20 @@
             "product_id": 14,
             "variant_code": "BE-J-08",
             "variant_name": "Sandy Dragon",
+            "variant_name_es": null,
             "formulation": "Pitaya",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Terne / Normale",
                 "benefice_cle": "Antioxydant Illuminateur",
                 "arome": "Doux floral"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 8
         },
         {
@@ -1551,15 +2024,20 @@
             "product_id": 14,
             "variant_code": "BE-J-09",
             "variant_name": "Sandy Tomat",
+            "variant_name_es": null,
             "formulation": "Tomate",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Grasse / Mixte",
                 "benefice_cle": "Rafraîchissant Purifiant",
                 "arome": "Frais"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 9
         },
         {
@@ -1567,15 +2045,20 @@
             "product_id": 14,
             "variant_code": "BE-J-10",
             "variant_name": "Sandy Centella",
+            "variant_name_es": null,
             "formulation": "Centella Asiatica",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Réactive",
                 "benefice_cle": "Apaisant Régénérant",
                 "arome": "Herbacé"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 10
         },
         {
@@ -1583,15 +2066,20 @@
             "product_id": 14,
             "variant_code": "BE-J-11",
             "variant_name": "Sandy Relax",
+            "variant_name_es": null,
             "formulation": "Camomille",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Tous types",
                 "benefice_cle": "Relaxant Apaisant",
                 "arome": "Floral doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 11
         },
         {
@@ -1599,15 +2087,20 @@
             "product_id": 14,
             "variant_code": "BE-J-12",
             "variant_name": "Sandy Moringa",
+            "variant_name_es": null,
             "formulation": "Moringa",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Grasse",
                 "benefice_cle": "Antioxydant Nourrissant",
                 "arome": "Herbacé"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 12
         },
         {
@@ -1615,15 +2108,20 @@
             "product_id": 14,
             "variant_code": "BE-J-13",
             "variant_name": "Sandy Hibiscus",
+            "variant_name_es": null,
             "formulation": "Fleur d'Hibiscus",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Terne",
                 "benefice_cle": "Revitalisant Aromatique",
                 "arome": "Floral exotique"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 13
         },
         {
@@ -1631,15 +2129,20 @@
             "product_id": 14,
             "variant_code": "BE-J-14",
             "variant_name": "Sandy Neem",
+            "variant_name_es": null,
             "formulation": "Neem",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Grasse / Imperfections",
                 "benefice_cle": "Purifiant Antibactérien",
                 "arome": "Terreux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 14
         },
         {
@@ -1647,15 +2150,20 @@
             "product_id": 14,
             "variant_code": "BE-J-15",
             "variant_name": "Sandy Romero",
+            "variant_name_es": null,
             "formulation": "Romarin",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Relâchée",
                 "benefice_cle": "Stimulant Tonifiant",
                 "arome": "Herbacé intense"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 15
         },
         {
@@ -1663,15 +2171,20 @@
             "product_id": 14,
             "variant_code": "BE-J-16",
             "variant_name": "Sandy Owono",
+            "variant_name_es": null,
             "formulation": "Plante autochtone",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_cle": "Vitalisant Traditionnel",
                 "arome": "Terreux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 16
         },
         {
@@ -1679,15 +2192,20 @@
             "product_id": 14,
             "variant_code": "BE-J-17",
             "variant_name": "Sandy Atanga",
+            "variant_name_es": null,
             "formulation": "Plante autochtone",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_cle": "Nourrissant Traditionnel",
                 "arome": "Doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 17
         },
         {
@@ -1695,15 +2213,20 @@
             "product_id": 14,
             "variant_code": "BE-J-18",
             "variant_name": "Sandy Chebe",
+            "variant_name_es": null,
             "formulation": "Chébé",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sèche / Abîmée",
                 "benefice_cle": "Fortifiant Capillaire",
                 "arome": "Doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 18
         },
         {
@@ -1711,15 +2234,20 @@
             "product_id": 14,
             "variant_code": "BE-J-19",
             "variant_name": "Sandy Funagreco",
+            "variant_name_es": null,
             "formulation": "Fenugrec",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_cle": "Nourrissant Fortifiant",
                 "arome": "Terreux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 19
         },
         {
@@ -1727,15 +2255,20 @@
             "product_id": 14,
             "variant_code": "BE-J-20",
             "variant_name": "Sandy Bioko",
+            "variant_name_es": null,
             "formulation": "Charbon actif",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Grasse / Points noirs",
                 "benefice_cle": "Détox Purifiant",
                 "arome": "Neutre"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 20
         },
         {
@@ -1743,15 +2276,20 @@
             "product_id": 14,
             "variant_code": "BE-J-21",
             "variant_name": "Sandy Cacao",
+            "variant_name_es": null,
             "formulation": "Cacao",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Mature",
                 "benefice_cle": "Antioxydant Nourrissant",
                 "arome": "Chocolat"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 21
         },
         {
@@ -1759,15 +2297,20 @@
             "product_id": 14,
             "variant_code": "BE-J-22",
             "variant_name": "Sandy Guava",
+            "variant_name_es": null,
             "formulation": "Goyave",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Mixte",
                 "benefice_cle": "Antioxydant Revitalisant",
                 "arome": "Doux fruité"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 22
         },
         {
@@ -1775,15 +2318,20 @@
             "product_id": 14,
             "variant_code": "BE-J-23",
             "variant_name": "Sandy Tola",
+            "variant_name_es": null,
             "formulation": "Plante autochtone",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Tous types",
                 "benefice_cle": "Apaisant Traditionnel",
                 "arome": "Doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 23
         },
         {
@@ -1791,15 +2339,20 @@
             "product_id": 14,
             "variant_code": "BE-J-24",
             "variant_name": "Sandy Avena",
+            "variant_name_es": null,
             "formulation": "Avoine",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Sèche",
                 "benefice_cle": "Apaisant Adoucissant",
                 "arome": "Neutre"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 24
         },
         {
@@ -1807,15 +2360,20 @@
             "product_id": 14,
             "variant_code": "BE-J-25",
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe Vera",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Brûlée",
                 "benefice_cle": "Apaisant Réparateur",
                 "arome": "Frais"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 25
         },
         {
@@ -1823,14 +2381,19 @@
             "product_id": 15,
             "variant_code": "BEE-ESP-001",
             "variant_name": "Sandy Hoja de Lufa",
+            "variant_name_es": null,
             "formulation": "Lufa",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Exfoliant Naturel & Purifiant",
                 "peau_recommandee": "Grasse/Imperfections"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -1838,14 +2401,19 @@
             "product_id": 15,
             "variant_code": "BEE-ESP-002",
             "variant_name": "Sandy Cáscara de Naranja",
+            "variant_name_es": null,
             "formulation": "Orange",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Revitalisant & Illuminateur",
                 "peau_recommandee": "Terne/Sans éclat"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1853,14 +2421,19 @@
             "product_id": 15,
             "variant_code": "BEE-ESP-003",
             "variant_name": "Sandy Contriti",
+            "variant_name_es": null,
             "formulation": "Mélange traditionnel",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Régénérant & Revitalisant",
                 "peau_recommandee": "Mature/Fatiguée"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -1868,14 +2441,19 @@
             "product_id": 15,
             "variant_code": "BEE-ESP-004",
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Lait de coco",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Nourrissant & Hydratant",
                 "peau_recommandee": "Sèche/Sensible"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -1883,14 +2461,19 @@
             "product_id": 15,
             "variant_code": "BEE-ESP-005",
             "variant_name": "Sandy Biruta de Miel",
+            "variant_name_es": null,
             "formulation": "Miel",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Réparateur & Adoucissant",
                 "peau_recommandee": "Tous types/Abîmée"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -1898,14 +2481,19 @@
             "product_id": 15,
             "variant_code": "BEE-ESP-006",
             "variant_name": "Sandy Semilla Aguacate",
+            "variant_name_es": null,
             "formulation": "Graine d'avocat",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Nourrissant & Régénérant",
                 "peau_recommandee": "Mature/Sans élasticité"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 6
         },
         {
@@ -1913,14 +2501,19 @@
             "product_id": 15,
             "variant_code": "BEE-ESP-007",
             "variant_name": "Sandy Moringa",
+            "variant_name_es": null,
             "formulation": "Moringa",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Nourrissant & Antioxydant",
                 "peau_recommandee": "Mixte/Sans éclat"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 7
         },
         {
@@ -1928,14 +2521,19 @@
             "product_id": 15,
             "variant_code": "BEE-ESP-008",
             "variant_name": "Sandy Hibiscus",
+            "variant_name_es": null,
             "formulation": "Fleur d'Hibiscus",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Illuminateur & Antioxydant",
                 "peau_recommandee": "Terne/Avec taches"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 8
         },
         {
@@ -1943,15 +2541,20 @@
             "product_id": 16,
             "variant_code": null,
             "variant_name": "Sandy Relax",
+            "variant_name_es": null,
             "formulation": "Sel marin + camomille",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Relaxant, apaisant, anti-stress",
                 "arome": "Floral doux",
                 "couleur": "Blanc avec fleurs"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -1959,15 +2562,20 @@
             "product_id": 16,
             "variant_code": null,
             "variant_name": "Sandy Detox",
+            "variant_name_es": null,
             "formulation": "Sel marin + argile",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Détoxifiant, purifiant, revitalisant",
                 "arome": "Terreux",
                 "couleur": "Vert/argile"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -1975,15 +2583,20 @@
             "product_id": 16,
             "variant_code": null,
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Sel marin + rose",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Adoucissant, aromatique, apaisant",
                 "arome": "Floral",
                 "couleur": "Rose clair"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -1991,15 +2604,20 @@
             "product_id": 17,
             "variant_code": null,
             "variant_name": "Sandy Relax",
+            "variant_name_es": null,
             "formulation": "Camomille + sels",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Relaxant, apaisant",
                 "arome": "Camomille",
                 "couleur": "Blanc"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2007,15 +2625,20 @@
             "product_id": 17,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Lait de coco + sels",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Nourrissant, adoucissant",
                 "arome": "Coco",
                 "couleur": "Blanc crémeux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2023,15 +2646,20 @@
             "product_id": 17,
             "variant_code": null,
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Pétales de rose + sels",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Adoucissant, aromatique",
                 "arome": "Rose",
                 "couleur": "Rose clair"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2039,15 +2667,20 @@
             "product_id": 18,
             "variant_code": null,
             "variant_name": "Sandy Relax",
+            "variant_name_es": null,
             "formulation": "Camomille + huile de base",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Relaxant, apaisant, anti-stress",
                 "arome": "Floral",
                 "texture": "Légère"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2055,15 +2688,20 @@
             "product_id": 18,
             "variant_code": null,
             "variant_name": "Sandy Rosemary",
+            "variant_name_es": null,
             "formulation": "Romarin + huile de base",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Stimulant, tonifiant, énergisant",
                 "arome": "Herbacé",
                 "texture": "Légère"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2071,15 +2709,20 @@
             "product_id": 18,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Coco + huile de base",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Nourrissant, adoucissant, hydratant",
                 "arome": "Coco",
                 "texture": "Moyenne"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2087,15 +2730,20 @@
             "product_id": 18,
             "variant_code": null,
             "variant_name": "Sandy Detox",
+            "variant_name_es": null,
             "formulation": "Mélange détox",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Drainant, purifiant, revitalisant",
                 "arome": "Frais",
                 "texture": "Légère"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -2103,15 +2751,20 @@
             "product_id": 19,
             "variant_code": null,
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe + extraits doux",
+            "formulation_es": null,
             "specs": {
                 "ph": "5,0-5,5",
                 "benefice_cle": "Apaisant, hydratant, protecteur",
                 "arome": "Neutre"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2119,15 +2772,20 @@
             "product_id": 19,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Coco + aloe",
+            "formulation_es": null,
             "specs": {
                 "ph": "5,0-5,5",
                 "benefice_cle": "Adoucissant, hydratant, nourrissant",
                 "arome": "Doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2135,15 +2793,20 @@
             "product_id": 19,
             "variant_code": null,
             "variant_name": "Sandy Relax",
+            "variant_name_es": null,
             "formulation": "Camomille + aloe",
+            "formulation_es": null,
             "specs": {
                 "ph": "5,0-5,5",
                 "benefice_cle": "Apaisant, relaxant, protecteur",
                 "arome": "Floral doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2151,15 +2814,20 @@
             "product_id": 20,
             "variant_code": null,
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe + glycérine",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Hydratant, apaisant, protecteur",
                 "arome": "Frais",
                 "texture": "Gel léger"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2167,15 +2835,20 @@
             "product_id": 20,
             "variant_code": null,
             "variant_name": "Sandy Honey",
+            "variant_name_es": null,
             "formulation": "Miel + aloe",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Nourrissant, réparateur, adoucissant",
                 "arome": "Sucré",
                 "texture": "Gel nourrissant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2183,15 +2856,20 @@
             "product_id": 20,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Coco + aloe",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Adoucissant, hydratant, nourrissant",
                 "arome": "Coco doux",
                 "texture": "Gel crémeux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2199,15 +2877,20 @@
             "product_id": 21,
             "variant_code": null,
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe + karité",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Hydratante, apaisante, réparatrice",
                 "arome": "Frais",
                 "texture": "Crème légère"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2215,15 +2898,20 @@
             "product_id": 21,
             "variant_code": null,
             "variant_name": "Sandy Honey",
+            "variant_name_es": null,
             "formulation": "Miel + karité",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Nourrissante, réparatrice, adoucissante",
                 "arome": "Sucré",
                 "texture": "Crème riche"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2231,15 +2919,20 @@
             "product_id": 21,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Coco + karité",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Adoucissante, nourrissante, hydratante",
                 "arome": "Coco",
                 "texture": "Crème onctueuse"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2247,15 +2940,20 @@
             "product_id": 21,
             "variant_code": null,
             "variant_name": "Sandy Shea Butter",
+            "variant_name_es": null,
             "formulation": "Karité + aloe",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Protectrice, régénérante, nourrissante",
                 "arome": "Doux",
                 "texture": "Crème riche"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -2263,15 +2961,20 @@
             "product_id": 22,
             "variant_code": null,
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Pétales de rose",
+            "formulation_es": null,
             "specs": {
                 "notes_olfactives": "Rose, jasmin, vanille",
                 "profil": "Floral - Romantique",
                 "duree": "6-8 heures"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2279,15 +2982,20 @@
             "product_id": 22,
             "variant_code": null,
             "variant_name": "Sandy Limon",
+            "variant_name_es": null,
             "formulation": "Citron + herbes",
+            "formulation_es": null,
             "specs": {
                 "notes_olfactives": "Citron, menthe, verveine",
                 "profil": "Agrumes - Frais",
                 "duree": "4-6 heures"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2295,15 +3003,20 @@
             "product_id": 22,
             "variant_code": null,
             "variant_name": "Sandy Naranja",
+            "variant_name_es": null,
             "formulation": "Orange + épices",
+            "formulation_es": null,
             "specs": {
                 "notes_olfactives": "Orange, cannelle, clou de girofle",
                 "profil": "Agrumes - Chaud",
                 "duree": "4-6 heures"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2311,15 +3024,20 @@
             "product_id": 22,
             "variant_code": null,
             "variant_name": "Sandy Hibiscus",
+            "variant_name_es": null,
             "formulation": "Hibiscus + fruits",
+            "formulation_es": null,
             "specs": {
                 "notes_olfactives": "Hibiscus, fruits rouges, vanille",
                 "profil": "Floral - Exotique",
                 "duree": "6-8 heures"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -2327,15 +3045,20 @@
             "product_id": 23,
             "variant_code": null,
             "variant_name": "Sandy Relax",
+            "variant_name_es": null,
             "formulation": "Camomille + lavande",
+            "formulation_es": null,
             "specs": {
                 "notes_olfactives": "Camomille, lavande, vanille",
                 "profil": "Relaxant - Apaisant",
                 "duree_combustion": "40 heures"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2343,15 +3066,20 @@
             "product_id": 23,
             "variant_code": null,
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Rose + jasmin",
+            "formulation_es": null,
             "specs": {
                 "notes_olfactives": "Rose, jasmin, santal",
                 "profil": "Floral - Romantique",
                 "duree_combustion": "40 heures"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2359,15 +3087,20 @@
             "product_id": 23,
             "variant_code": null,
             "variant_name": "Sandy Limon",
+            "variant_name_es": null,
             "formulation": "Citron + herbes",
+            "formulation_es": null,
             "specs": {
                 "notes_olfactives": "Citron, menthe, romarin",
                 "profil": "Frais - Énergisant",
                 "duree_combustion": "40 heures"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2375,15 +3108,20 @@
             "product_id": 23,
             "variant_code": null,
             "variant_name": "Sandy Rudo",
+            "variant_name_es": null,
             "formulation": "Pin + cannelle",
+            "formulation_es": null,
             "specs": {
                 "notes_olfactives": "Pin, cannelle, clou de girofle",
                 "profil": "Boisé - Épicé",
                 "duree_combustion": "40 heures"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -2391,14 +3129,19 @@
             "product_id": 24,
             "variant_code": null,
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe vera",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_cle": "Hydratant, apaisant, doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2406,14 +3149,19 @@
             "product_id": 24,
             "variant_code": null,
             "variant_name": "Sandy Whitey",
+            "variant_name_es": null,
             "formulation": "Riz",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mixte / Grasse",
                 "benefice_cle": "Illuminateur, matifiant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2421,16 +3169,21 @@
             "product_id": 25,
             "variant_code": "SNF-CR-01",
             "variant_name": "Sandy Carotone",
+            "variant_name_es": null,
             "formulation": "Carotte",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Sèche",
                 "benefice_principal": "Nourrissante, Illuminatrice, Régénérante",
                 "texture": "Fluide",
                 "arome": "Terreux doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2438,16 +3191,21 @@
             "product_id": 25,
             "variant_code": "SNF-CR-02",
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Pétales de Rose",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Réactive",
                 "benefice_principal": "Adoucissante, Apaisante, Nourrissante",
                 "texture": "Onctueuse",
                 "arome": "Floral délicat"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2455,16 +3213,21 @@
             "product_id": 25,
             "variant_code": "SNF-CR-03",
             "variant_name": "Sandy Antimarcas",
+            "variant_name_es": null,
             "formulation": "Café",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mature / Avec rides",
                 "benefice_principal": "Raffermissante, Anti-âge, Tenseur",
                 "texture": "Riche",
                 "arome": "Café torréfié"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2472,16 +3235,21 @@
             "product_id": 25,
             "variant_code": "SNF-CR-04",
             "variant_name": "Sandy Curcuma",
+            "variant_name_es": null,
             "formulation": "Curcuma",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Terne / Sans éclat",
                 "benefice_principal": "Illuminatrice, Anti-inflammatoire, Antioxydante",
                 "texture": "Légère",
                 "arome": "Épicé chaud"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -2489,16 +3257,21 @@
             "product_id": 25,
             "variant_code": "SNF-CR-05",
             "variant_name": "Sandy Whitey",
+            "variant_name_es": null,
             "formulation": "Riz",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mixte / Grasse",
                 "benefice_principal": "Matifiante, Unifiante, Illuminatrice",
                 "texture": "Gel-crème",
                 "arome": "Neutre subtil"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -2506,16 +3279,21 @@
             "product_id": 25,
             "variant_code": "SNF-CR-06",
             "variant_name": "Sandy Patatan",
+            "variant_name_es": null,
             "formulation": "Pomme de terre",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Réactive / Irritée",
                 "benefice_principal": "Apaisante, Réparatrice, Adoucissante",
                 "texture": "Légère",
                 "arome": "Neutre"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 6
         },
         {
@@ -2523,16 +3301,21 @@
             "product_id": 25,
             "variant_code": "SNF-CR-07",
             "variant_name": "Sandy Papaya",
+            "variant_name_es": null,
             "formulation": "Papaye",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Terne / Texture irrégulière",
                 "benefice_principal": "Renouvelante, Illuminatrice, Exfoliante douce",
                 "texture": "Crémeuse",
                 "arome": "Tropical sucré"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 7
         },
         {
@@ -2540,16 +3323,21 @@
             "product_id": 25,
             "variant_code": "SNF-CR-08",
             "variant_name": "Sandy Kete-Kete",
+            "variant_name_es": null,
             "formulation": "Senna Alata",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Avec imperfections / Acnéique",
                 "benefice_principal": "Purifiante, Équilibrante, Traditionnelle",
                 "texture": "Gel-crème",
                 "arome": "Herbacé terreux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 8
         },
         {
@@ -2557,16 +3345,21 @@
             "product_id": 25,
             "variant_code": "SNF-CR-09",
             "variant_name": "Sandy Limon",
+            "variant_name_es": null,
             "formulation": "Citron",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mixte / Avec taches",
                 "benefice_principal": "Rafraîchissante, Éclaircissante, Antioxydante",
                 "texture": "Gel-crème",
                 "arome": "Agrumes frais"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 9
         },
         {
@@ -2574,13 +3367,18 @@
             "product_id": 26,
             "variant_code": null,
             "variant_name": "Sandy Aloe+",
+            "variant_name_es": null,
             "formulation": "Aloe + micelles",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Nettoyante, hydratante, douce"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2588,13 +3386,18 @@
             "product_id": 27,
             "variant_code": null,
             "variant_name": "Sandy Shea Butter",
+            "variant_name_es": null,
             "formulation": "Karité + miel",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Protecteur, hydratant, nourrissant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2602,13 +3405,18 @@
             "product_id": 27,
             "variant_code": null,
             "variant_name": "Sandy Honey",
+            "variant_name_es": null,
             "formulation": "Miel + karité",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Réparateur, adoucissant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2616,13 +3424,18 @@
             "product_id": 28,
             "variant_code": null,
             "variant_name": "Sandy Patatan",
+            "variant_name_es": null,
             "formulation": "Pomme de terre",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Apaisant, adoucissant, rafraîchissant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2630,16 +3443,21 @@
             "product_id": 29,
             "variant_code": "SN-GD-01",
             "variant_name": "Sandy Papaya",
+            "variant_name_es": null,
             "formulation": "Papaye",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_principal": "Exfoliant doux, Illuminateur, Nourrissant",
                 "arome": "Tropical sucré",
                 "texture": "Gel crémeux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2647,16 +3465,21 @@
             "product_id": 29,
             "variant_code": "SN-GD-02",
             "variant_name": "Sandy Curcuma",
+            "variant_name_es": null,
             "formulation": "Curcuma",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Terne / Sans éclat",
                 "benefice_principal": "Illuminateur, Anti-inflammatoire, Antioxydant",
                 "arome": "Terreux épicé",
                 "texture": "Gel léger"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2664,16 +3487,21 @@
             "product_id": 29,
             "variant_code": "SN-GD-03",
             "variant_name": "Sandy Carotone",
+            "variant_name_es": null,
             "formulation": "Carotte",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Sèche",
                 "benefice_principal": "Nourrissant, Régénérant, Illuminateur",
                 "arome": "Terreux doux",
                 "texture": "Gel crémeux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2681,16 +3509,21 @@
             "product_id": 29,
             "variant_code": "SN-GD-04",
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Pétales de Rose",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Sèche",
                 "benefice_principal": "Adoucissant, Apaisant, Nourrissant",
                 "arome": "Floral délicat",
                 "texture": "Gel doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -2698,16 +3531,21 @@
             "product_id": 29,
             "variant_code": "SN-GD-05",
             "variant_name": "Sandy Whitey",
+            "variant_name_es": null,
             "formulation": "Riz",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mixte / Grasse",
                 "benefice_principal": "Matifiant, Unifiant, Purifiant",
                 "arome": "Neutre subtil",
                 "texture": "Gel léger"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -2715,16 +3553,21 @@
             "product_id": 29,
             "variant_code": "SN-GD-06",
             "variant_name": "Sandy Patatan",
+            "variant_name_es": null,
             "formulation": "Pomme de terre",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Réactive / Irritée",
                 "benefice_principal": "Apaisant, Réparateur, Adoucissant",
                 "arome": "Neutre",
                 "texture": "Gel doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 6
         },
         {
@@ -2732,16 +3575,21 @@
             "product_id": 29,
             "variant_code": "SN-GD-07",
             "variant_name": "Sandy Antimarcas",
+            "variant_name_es": null,
             "formulation": "Café",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mature / Relâchée",
                 "benefice_principal": "Raffermissant, Stimulant, Antioxydant",
                 "arome": "Café torréfié",
                 "texture": "Gel exfoliant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 7
         },
         {
@@ -2749,16 +3597,21 @@
             "product_id": 29,
             "variant_code": "SN-GD-08",
             "variant_name": "Sandy Kete-Kete",
+            "variant_name_es": null,
             "formulation": "Senna Alata",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Avec imperfections",
                 "benefice_principal": "Purifiant, Équilibrant, Traditionnel",
                 "arome": "Herbacé terreux",
                 "texture": "Gel léger"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 8
         },
         {
@@ -2766,16 +3619,21 @@
             "product_id": 29,
             "variant_code": "SN-GD-09",
             "variant_name": "Sandy Limon",
+            "variant_name_es": null,
             "formulation": "Citron",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mixte / Grasse",
                 "benefice_principal": "Rafraîchissant, Éclaircissant, Purifiant",
                 "arome": "Agrumes frais",
                 "texture": "Gel léger"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 9
         },
         {
@@ -2783,7 +3641,9 @@
             "product_id": 30,
             "variant_code": "SN-GD-01",
             "variant_name": "Sandy Papaya",
+            "variant_name_es": null,
             "formulation": "Papaye",
+            "formulation_es": null,
             "specs": {
                 "produit_origine_doc": "Gel Douche",
                 "type_peau": "Tous types",
@@ -2791,9 +3651,12 @@
                 "texture": "Gel crémeux",
                 "arome": "Tropical sucré"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2801,7 +3664,9 @@
             "product_id": 30,
             "variant_code": "SN-GD-02",
             "variant_name": "Sandy Curcuma",
+            "variant_name_es": null,
             "formulation": "Curcuma",
+            "formulation_es": null,
             "specs": {
                 "produit_origine_doc": "Gel Douche",
                 "type_peau": "Terne / Sans éclat",
@@ -2809,9 +3674,12 @@
                 "texture": "Gel léger",
                 "arome": "Terreux épicé"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2819,7 +3687,9 @@
             "product_id": 30,
             "variant_code": "SN-GD-03",
             "variant_name": "Sandy Carotone",
+            "variant_name_es": null,
             "formulation": "Carotte",
+            "formulation_es": null,
             "specs": {
                 "produit_origine_doc": "Gel Douche",
                 "type_peau": "Normale / Sèche",
@@ -2827,9 +3697,12 @@
                 "texture": "Gel crémeux",
                 "arome": "Terreux doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2837,7 +3710,9 @@
             "product_id": 30,
             "variant_code": "SN-GD-04",
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Pétales de Rose",
+            "formulation_es": null,
             "specs": {
                 "produit_origine_doc": "Gel Douche",
                 "type_peau": "Sensible / Sèche",
@@ -2845,9 +3720,12 @@
                 "texture": "Gel doux",
                 "arome": "Floral délicat"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -2855,7 +3733,9 @@
             "product_id": 30,
             "variant_code": "SN-GD-05",
             "variant_name": "Sandy Kete-Kete",
+            "variant_name_es": null,
             "formulation": "Senna Alata",
+            "formulation_es": null,
             "specs": {
                 "produit_origine_doc": "Gel Douche",
                 "type_peau": "Avec imperfections",
@@ -2863,9 +3743,12 @@
                 "texture": "Gel léger",
                 "arome": "Herbacé terreux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -2873,7 +3756,9 @@
             "product_id": 30,
             "variant_code": "SN-GD-06",
             "variant_name": "Sandy Whitey",
+            "variant_name_es": null,
             "formulation": "Riz",
+            "formulation_es": null,
             "specs": {
                 "produit_origine_doc": "Gel Douche",
                 "type_peau": "Mixte / Grasse",
@@ -2881,9 +3766,12 @@
                 "texture": "Gel léger",
                 "arome": "Neutre subtil"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 6
         },
         {
@@ -2891,7 +3779,9 @@
             "product_id": 30,
             "variant_code": "SN-GD-07",
             "variant_name": "Sandy Limon",
+            "variant_name_es": null,
             "formulation": "Citron",
+            "formulation_es": null,
             "specs": {
                 "produit_origine_doc": "Gel Douche",
                 "type_peau": "Mixte / Normale",
@@ -2899,9 +3789,12 @@
                 "texture": "Gel léger",
                 "arome": "Agrumes frais"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 7
         },
         {
@@ -2909,7 +3802,9 @@
             "product_id": 31,
             "variant_code": "SN-EX-01",
             "variant_name": "Sandy Papaya",
+            "variant_name_es": null,
             "formulation": "Papaye",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types",
                 "benefice_principal": "Renouvelant, Illuminateur, Doux",
@@ -2917,9 +3812,12 @@
                 "texture": "Crème douce avec microgranules",
                 "arome": "Tropical sucré"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -2927,7 +3825,9 @@
             "product_id": 31,
             "variant_code": "SN-EX-02",
             "variant_name": "Sandy Curcuma",
+            "variant_name_es": null,
             "formulation": "Curcuma",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Terne / Sans éclat",
                 "benefice_principal": "Purifiant, Illuminateur, Antioxydant",
@@ -2935,9 +3835,12 @@
                 "texture": "Crème légère",
                 "arome": "Épicé chaud"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -2945,7 +3848,9 @@
             "product_id": 31,
             "variant_code": "SN-EX-03",
             "variant_name": "Sandy Kete-Kete",
+            "variant_name_es": null,
             "formulation": "Senna Alata",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Avec imperfections / Acnéique",
                 "benefice_principal": "Purifiant, Traditionnel, Apaisant",
@@ -2953,9 +3858,12 @@
                 "texture": "Gel-crème avec particules",
                 "arome": "Herbacé terreux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -2963,7 +3871,9 @@
             "product_id": 31,
             "variant_code": "SN-EX-04",
             "variant_name": "Sandy Antimarcas",
+            "variant_name_es": null,
             "formulation": "Café",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Grasse / Cellulite",
                 "benefice_principal": "Purifiant, Raffermissant, Énergisant",
@@ -2971,9 +3881,12 @@
                 "texture": "Crème dense avec granules",
                 "arome": "Café torréfié"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -2981,7 +3894,9 @@
             "product_id": 31,
             "variant_code": "SN-EX-05",
             "variant_name": "Sandy Whitey",
+            "variant_name_es": null,
             "formulation": "Riz",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mixte / Sensible",
                 "benefice_principal": "Adoucissant, Unifiant, Apaisant",
@@ -2989,9 +3904,12 @@
                 "texture": "Crème légère",
                 "arome": "Neutre subtil"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -2999,7 +3917,9 @@
             "product_id": 31,
             "variant_code": "SN-EX-06",
             "variant_name": "Sandy Limon",
+            "variant_name_es": null,
             "formulation": "Citron",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Grasse / Avec taches",
                 "benefice_principal": "Rafraîchissant, Éclaircissant, Purifiant",
@@ -3007,9 +3927,12 @@
                 "texture": "Gel frais",
                 "arome": "Agrumes intense"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 6
         },
         {
@@ -3017,14 +3940,19 @@
             "product_id": 32,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Lait de coco",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Sec / Abîmé",
                 "benefice_cle": "Nourrissant, adoucissant, réparateur"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -3032,14 +3960,19 @@
             "product_id": 32,
             "variant_code": null,
             "variant_name": "Sandy Moringa",
+            "variant_name_es": null,
             "formulation": "Moringa",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Normal / Gras",
                 "benefice_cle": "Purifiant, nourrissant, fortifiant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -3047,14 +3980,19 @@
             "product_id": 33,
             "variant_code": null,
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Coco + huiles essentielles",
+            "formulation_es": null,
             "specs": {
                 "type_cheveux": "Sec / Abîmé",
                 "benefice_cle": "Nourrissant, réparateur, hydratant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -3062,16 +4000,21 @@
             "product_id": 34,
             "variant_code": "SNJ-01",
             "variant_name": "Sandy Cocomilk",
+            "variant_name_es": null,
             "formulation": "Lait de Coco",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Tous types / Sèche",
                 "benefice_principal": "Doux, Nourrissant, Hydratant",
                 "texture": "Crémeux",
                 "arome": "Coco doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -3079,16 +4022,21 @@
             "product_id": 34,
             "variant_code": "SNJ-02",
             "variant_name": "Sandy Carotone",
+            "variant_name_es": null,
             "formulation": "Carotte",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Terne",
                 "benefice_principal": "Nourrissant, Illuminateur, Régénérant",
                 "texture": "Crémeux",
                 "arome": "Terreux doux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 2
         },
         {
@@ -3096,16 +4044,21 @@
             "product_id": 34,
             "variant_code": "SNJ-03",
             "variant_name": "Sandy Papaya",
+            "variant_name_es": null,
             "formulation": "Papaye",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Mixte",
                 "benefice_principal": "Exfoliant doux, Illuminateur, Renouvelant",
                 "texture": "Crémeux avec particules",
                 "arome": "Tropical sucré"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 3
         },
         {
@@ -3113,16 +4066,21 @@
             "product_id": 34,
             "variant_code": "SNJ-04",
             "variant_name": "Sandy Rosi",
+            "variant_name_es": null,
             "formulation": "Pétales de Rose",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Sèche",
                 "benefice_principal": "Adoucissant, Apaisant, Aromatique",
                 "texture": "Crémeux",
                 "arome": "Floral délicat"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 4
         },
         {
@@ -3130,16 +4088,21 @@
             "product_id": 34,
             "variant_code": "SNJ-05",
             "variant_name": "Sandy Curcuma",
+            "variant_name_es": null,
             "formulation": "Curcuma",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Terne / Avec taches",
                 "benefice_principal": "Illuminateur, Anti-inflammatoire, Antioxydant",
                 "texture": "Crémeux",
                 "arome": "Épicé chaud"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 5
         },
         {
@@ -3147,16 +4110,21 @@
             "product_id": 34,
             "variant_code": "SNJ-06",
             "variant_name": "Sandy Antimarcas",
+            "variant_name_es": null,
             "formulation": "Café",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Normale / Avec vergetures",
                 "benefice_principal": "Raffermissant, Exfoliant, Énergisant",
                 "texture": "Crémeux avec particules",
                 "arome": "Café torréfié"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 6
         },
         {
@@ -3164,16 +4132,21 @@
             "product_id": 34,
             "variant_code": "SNJ-07",
             "variant_name": "Sandy Patatan",
+            "variant_name_es": null,
             "formulation": "Pomme de terre",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Sensible / Réactive",
                 "benefice_principal": "Apaisant, Adoucissant, Réparateur",
                 "texture": "Crémeux",
                 "arome": "Neutre"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 7
         },
         {
@@ -3181,16 +4154,21 @@
             "product_id": 34,
             "variant_code": "SNJ-08",
             "variant_name": "Sandy Kete-Kete",
+            "variant_name_es": null,
             "formulation": "Senna Alata",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Avec imperfections / Acnéique",
                 "benefice_principal": "Purifiant, Équilibrant, Traditionnel",
                 "texture": "Crémeux",
                 "arome": "Herbacé terreux"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 8
         },
         {
@@ -3198,16 +4176,21 @@
             "product_id": 34,
             "variant_code": "SNJ-09",
             "variant_name": "Sandy Whitey",
+            "variant_name_es": null,
             "formulation": "Riz",
+            "formulation_es": null,
             "specs": {
                 "type_peau": "Mixte / Grasse",
                 "benefice_principal": "Unifiant, Illuminateur, Matifiant",
                 "texture": "Crémeux",
                 "arome": "Neutre subtil"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 9
         },
         {
@@ -3215,13 +4198,18 @@
             "product_id": 35,
             "variant_code": null,
             "variant_name": "Sandy Curcuma",
+            "variant_name_es": null,
             "formulation": "Curcuma",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Anti-inflammatoire, illuminateur, antioxydant"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         },
         {
@@ -3229,13 +4217,18 @@
             "product_id": 36,
             "variant_code": null,
             "variant_name": "Sandy Relax",
+            "variant_name_es": null,
             "formulation": "Sel marin + camomille",
+            "formulation_es": null,
             "specs": {
                 "benefice_cle": "Relaxant, apaisant, anti-stress"
             },
+            "specs_es": null,
             "price_min": null,
             "price_max": null,
+            "price": null,
             "in_stock": true,
+            "stock_quantity": null,
             "sort_order": 1
         }
     ],
@@ -3245,12 +4238,14 @@
             "id": 1,
             "name": "Sandy Beauty S.L",
             "tagline": "Avec la cosmétique verte de Sandy Beauty, laissez-vous dorloter et soigner par Mère Nature",
+            "tagline_es": null,
             "phone_1": "+240 222 146 938",
             "phone_2": "+240 555 971 269",
             "email": "info@sandybeautyeg.com",
             "website": "https://www.sandybeautyeg.com",
             "address": "Buena Esperanza 1 R15 (Malabo)",
-            "copyright": "© 2026 Sandy Beauty S.L. Biocosmétique Équatoguinéenne - Tous droits réservés"
+            "copyright": "© 2026 Sandy Beauty S.L. Biocosmétique Équatoguinéenne - Tous droits réservés",
+            "copyright_es": null
         }
     ]
 }

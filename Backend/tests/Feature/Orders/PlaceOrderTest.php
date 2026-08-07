@@ -48,8 +48,8 @@ class PlaceOrderTest extends TestCase
     {
         return array_merge([
             'items'            => $lignes,
-            'customer_phone'   => '+229 01 02 03 04',
-            'delivery_address' => 'Rue 12, Cotonou',
+            'customer_phone'   => '+240 01 02 03 04',
+            'delivery_address' => 'Malabo II, Buena Esperanza',
         ], $remplacements);
     }
 

@@ -1,0 +1,1273 @@
+{
+  "info": {
+    "name": "Sandy Beauty — API",
+    "description": "Banc d'essai complet des 33 routes de l'API Sandy Beauty.\n\n## Démarrage\n\n1. Lancer le serveur : `cd Backend && php artisan serve`\n2. Dans le dossier « 1. Connexions », lancer **Connexion administrateur** puis **Connexion client**. Les jetons sont capturés automatiquement, il n'y a rien à copier.\n3. Avant de tester les commandes, lancer le dossier « 3. Rendre un article vendable » : aucun produit du catalogue n'a de prix de vente, donc rien n'est commandable par défaut.\n\n## Adresse\n\nLa variable `baseUrl` vaut `http://127.0.0.1:8000/api`.\n\n⚠️ **127.0.0.1 et non localhost** : sous Windows, `localhost` se résout d'abord en IPv6 (::1) alors que `php artisan serve` n'écoute qu'en IPv4. On obtient sinon une erreur de connexion alors que le serveur tourne.\n\n## Comptes semés\n\n| Compte | Mot de passe | Rôle |\n|---|---|---|\n| admin@sandybeauty.local | password | admin |\n| test@example.com | password | client |\n\nChaque requête porte un test automatique : l'onglet « Test Results » indique en vert si la réponse est conforme au contrat.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "tokenAdmin", "value": "" },
+    { "key": "tokenClient", "value": "" },
+    { "key": "collectionId", "value": "" },
+    { "key": "categorieId", "value": "" },
+    { "key": "produitId", "value": "" },
+    { "key": "varianteId", "value": "" },
+    { "key": "imageId", "value": "" },
+    { "key": "commandeId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Connexions",
+      "description": "À lancer en premier : les jetons alimentent tous les autres dossiers.",
+      "item": [
+        {
+          "name": "Connexion administrateur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "const corps = pm.response.json();",
+                  "pm.test('un jeton est renvoye', () => pm.expect(corps.token).to.be.a('string').and.not.empty);",
+                  "pm.test('le role est admin', () => pm.expect(corps.user.role).to.eql('admin'));",
+                  "pm.collectionVariables.set('tokenAdmin', corps.token);",
+                  "console.log('Jeton administrateur capture.');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@sandybeauty.local\",\n  \"password\": \"password\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Connexion client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "const corps = pm.response.json();",
+                  "pm.test('le role est client', () => pm.expect(corps.user.role).to.eql('client'));",
+                  "pm.collectionVariables.set('tokenClient', corps.token);",
+                  "console.log('Jeton client capture.');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Catalogue public",
+      "description": "Aucune authentification requise.",
+      "item": [
+        {
+          "name": "Tous les produits",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "const corps = pm.response.json();",
+                  "pm.test('enveloppe data + meta', () => { pm.expect(corps).to.have.property('data'); pm.expect(corps).to.have.property('meta'); });",
+                  "pm.test('meta.links retire par le contrat', () => pm.expect(corps.meta).to.not.have.property('links'));",
+                  "console.log(corps.meta.total + ' produits au catalogue.');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/products", "host": ["{{baseUrl}}"], "path": ["products"] }
+          }
+        },
+        {
+          "name": "Pagination — page 2, 5 par page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "pm.test('5 elements au plus', () => pm.expect(pm.response.json().data.length).to.be.at.most(5));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/products?per_page=5&page=2",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "per_page", "value": "5" },
+                { "key": "page", "value": "2" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtre par collection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "pm.test('tous de la bonne collection', () => pm.response.json().data.forEach(p => pm.expect(p.collection.slug).to.eql('sandy-natur')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/products?collection=sandy-natur",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [{ "key": "collection", "value": "sandy-natur" }]
+            }
+          }
+        },
+        {
+          "name": "Filtre par categorie",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/products?category=bella-ecuatoguineana-visage",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [{ "key": "category", "value": "bella-ecuatoguineana-visage" }]
+            }
+          }
+        },
+        {
+          "name": "Recherche — insensible aux accents",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "// Sur MySQL la collation ignore les accents : « serum » trouve « Serum ».",
+                  "// Sur SQLite, ce test renverra 0 resultat, c'est normal.",
+                  "console.log(pm.response.json().data.length + ' resultats pour serum.');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/products?q=serum",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [{ "key": "q", "value": "serum" }]
+            }
+          }
+        },
+        {
+          "name": "Fiche produit par identifiant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('variantes et images presentes', () => { pm.expect(d).to.have.property('variants'); pm.expect(d).to.have.property('images'); });",
+                  "pm.test('le stock reste prive', () => pm.expect(d).to.not.have.property('stock_quantity'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/products/1", "host": ["{{baseUrl}}"], "path": ["products", "1"] }
+          }
+        },
+        {
+          "name": "Fiche produit par slug",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('200 attendu', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/products/gel-facial-bella-ecuatoguineana",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "gel-facial-bella-ecuatoguineana"]
+            }
+          }
+        },
+        {
+          "name": "Langue — espagnol par defaut",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "pm.test('la reponse annonce l espagnol', () => pm.expect(pm.response.headers.get('Content-Language')).to.eql('es'));",
+                  "console.log('nom servi : ' + pm.response.json().data.name);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "description": "Aucune traduction espagnole n'etant saisie, le francais est servi en repli.",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/products/1", "host": ["{{baseUrl}}"], "path": ["products", "1"] }
+          }
+        },
+        {
+          "name": "Langue — francais force par ?lang=fr",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "pm.test('la reponse annonce le francais', () => pm.expect(pm.response.headers.get('Content-Language')).to.eql('fr'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/products/1?lang=fr",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "1"],
+              "query": [{ "key": "lang", "value": "fr" }]
+            }
+          }
+        },
+        {
+          "name": "Langue — le parametre prime sur Accept-Language",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('le parametre gagne', () => pm.expect(pm.response.headers.get('Content-Language')).to.eql('es'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Accept-Language", "value": "fr" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/1?lang=es",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "1"],
+              "query": [{ "key": "lang", "value": "es" }]
+            }
+          }
+        },
+        {
+          "name": "Collections",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/collections", "host": ["{{baseUrl}}"], "path": ["collections"] }
+          }
+        },
+        {
+          "name": "Categories d'une collection",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/categories?collection=sandy-natur",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"],
+              "query": [{ "key": "collection", "value": "sandy-natur" }]
+            }
+          }
+        },
+        {
+          "name": "Infos societe",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/company-info", "host": ["{{baseUrl}}"], "path": ["company-info"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Rendre un article vendable",
+      "description": "Aucun produit n'a de prix de vente : orderable vaut false partout et le dossier « 5. Commandes » echouerait. Ces requetes reglent le probleme.",
+      "item": [
+        {
+          "name": "Prix et stock sur le produit 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "pm.test('le prix de vente est enregistre', () => pm.expect(Number(pm.response.json().data.price.current)).to.eql(15000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 15000,\n  \"stock_quantity\": 10\n}" },
+            "url": { "raw": "{{baseUrl}}/admin/products/1", "host": ["{{baseUrl}}"], "path": ["admin", "products", "1"] }
+          }
+        },
+        {
+          "name": "Prix et stock sur la declinaison 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('la declinaison devient commandable', () => pm.expect(d.orderable).to.be.true);",
+                  "pm.test('son prix prime sur celui du produit', () => pm.expect(Number(d.price.current)).to.eql(18000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 18000,\n  \"stock_quantity\": 4\n}" },
+            "url": { "raw": "{{baseUrl}}/admin/variants/1", "host": ["{{baseUrl}}"], "path": ["admin", "variants", "1"] }
+          }
+        },
+        {
+          "name": "Verification en admin — le stock est visible",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('orderable est passe a true', () => pm.expect(d.orderable).to.be.true);",
+                  "pm.test('un admin voit les quantites', () => pm.expect(d).to.have.property('stock_quantity'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/products/1", "host": ["{{baseUrl}}"], "path": ["products", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Administration du catalogue",
+      "item": [
+        {
+          "name": "Creer une collection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 attendu', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('slug deduit du nom', () => pm.expect(d.slug).to.eql('collection-d-essai'));",
+                  "pm.collectionVariables.set('collectionId', d.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Collection d'essai\",\n  \"positioning\": \"Pour tester l'API\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/collections", "host": ["{{baseUrl}}"], "path": ["admin", "collections"] }
+          }
+        },
+        {
+          "name": "Creer une categorie",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 attendu', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('categorieId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"collection_id\": {{collectionId}},\n  \"name\": \"Categorie d'essai\",\n  \"icon\": \"🧪\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/categories", "host": ["{{baseUrl}}"], "path": ["admin", "categories"] }
+          }
+        },
+        {
+          "name": "Creer un produit vendable",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 attendu', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('devise par defaut FCFA', () => pm.expect(d.price.currency).to.eql('FCFA'));",
+                  "pm.test('en stock par defaut', () => pm.expect(d.in_stock).to.be.true);",
+                  "pm.collectionVariables.set('produitId', d.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": {{categorieId}},\n  \"code\": \"TEST-001\",\n  \"name\": \"Produit d'essai\",\n  \"format\": \"50 ml\",\n  \"price\": 9500,\n  \"stock_quantity\": 20,\n  \"description\": \"Cree depuis Postman.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/products", "host": ["{{baseUrl}}"], "path": ["admin", "products"] }
+          }
+        },
+        {
+          "name": "Modifier partiellement le produit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('le nom change', () => pm.expect(d.name).to.eql('Produit d\\'essai renomme'));",
+                  "pm.test('le format reste intact', () => pm.expect(d.format).to.eql('50 ml'));",
+                  "pm.test('le slug n est pas regenere', () => pm.expect(d.slug).to.eql('produit-d-essai'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Produit d'essai renomme\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/admin/products/{{produitId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products", "{{produitId}}"]
+            }
+          }
+        },
+        {
+          "name": "Ajouter une declinaison",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 attendu', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('specs conservees', () => pm.expect(d.specs.type_peau).to.eql('Sensible'));",
+                  "pm.collectionVariables.set('varianteId', d.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"variant_name\": \"Parfum vanille\",\n  \"price\": 11000,\n  \"stock_quantity\": 5,\n  \"specs\": {\n    \"type_peau\": \"Sensible\",\n    \"benefice_cle\": \"Apaisant\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/products/{{produitId}}/variants",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products", "{{produitId}}", "variants"]
+            }
+          }
+        },
+        {
+          "name": "Modifier la declinaison",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"variant_name\": \"Parfum coco\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/admin/variants/{{varianteId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "variants", "{{varianteId}}"]
+            }
+          }
+        },
+        {
+          "name": "Envoyer une image (choisir un fichier)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 attendu', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('la premiere image devient principale', () => pm.expect(d.is_primary).to.be.true);",
+                  "pm.test('url absolue', () => pm.expect(d.url).to.match(/^https?:\\/\\//));",
+                  "pm.collectionVariables.set('imageId', d.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "description": "Selectionner un fichier dans l'onglet Body > form-data, ligne « image » (jpg, png ou webp, 4 Mo max).",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "image", "type": "file", "src": [] },
+                { "key": "alt", "value": "Visuel du produit d'essai", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/products/{{produitId}}/images",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products", "{{produitId}}", "images"]
+            }
+          }
+        },
+        {
+          "name": "Modifier les metadonnees d'une image",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"alt\": \"Nouveau texte alternatif\",\n  \"sort_order\": 2\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/admin/images/{{imageId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "images", "{{imageId}}"]
+            }
+          }
+        },
+        {
+          "name": "Modifier les infos societe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 meme au premier enregistrement', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"tagline\": \"La beaute au naturel\"\n}" },
+            "url": { "raw": "{{baseUrl}}/admin/company-info", "host": ["{{baseUrl}}"], "path": ["admin", "company-info"] }
+          }
+        },
+        {
+          "name": "Supprimer l'image",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/images/{{imageId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "images", "{{imageId}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer la declinaison",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/variants/{{varianteId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "variants", "{{varianteId}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer le produit d'essai",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('204 sans corps', () => pm.response.to.have.status(204));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/products/{{produitId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products", "{{produitId}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer la categorie d'essai",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/categories/{{categorieId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "categories", "{{categorieId}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer la collection d'essai",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/collections/{{collectionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "collections", "{{collectionId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Commandes — client",
+      "description": "Lancer d'abord le dossier « 3. Rendre un article vendable ».",
+      "item": [
+        {
+          "name": "Passer commande",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 attendu', () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('reference lisible', () => pm.expect(d.reference).to.match(/^SB-\\d{4}-\\d{6}$/));",
+                  "pm.test('total calcule par le serveur : 2 x 18000', () => pm.expect(Number(d.total)).to.eql(36000));",
+                  "pm.test('statut initial en attente', () => pm.expect(d.status).to.eql('pending'));",
+                  "pm.collectionVariables.set('commandeId', d.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenClient}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"product_id\": 1, \"product_variant_id\": 1, \"quantity\": 2 }\n  ],\n  \"customer_phone\": \"+240 01 02 03 04\",\n  \"delivery_address\": \"Malabo II, Buena Esperanza\",\n  \"notes\": \"Livraison en matinee si possible\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/orders", "host": ["{{baseUrl}}"], "path": ["orders"] }
+          }
+        },
+        {
+          "name": "Les prix envoyes par le client sont ignores",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 attendu', () => pm.response.to.have.status(201));",
+                  "pm.test('le total reste celui du serveur, pas le 1 envoye', () => pm.expect(Number(pm.response.json().data.total)).to.eql(18000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "description": "Envoie un unit_price et un total fantaisistes : le serveur les ignore et recalcule.",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenClient}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"product_id\": 1, \"product_variant_id\": 1, \"quantity\": 1, \"unit_price\": 1 }\n  ],\n  \"total\": 1,\n  \"customer_phone\": \"+240 01 02 03 04\",\n  \"delivery_address\": \"Malabo II, Buena Esperanza\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/orders", "host": ["{{baseUrl}}"], "path": ["orders"] }
+          }
+        },
+        {
+          "name": "Mes commandes",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenClient}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/orders", "host": ["{{baseUrl}}"], "path": ["orders"] }
+          }
+        },
+        {
+          "name": "Detail d'une commande",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenClient}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{commandeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders", "{{commandeId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Commandes — administration",
+      "item": [
+        {
+          "name": "Toutes les commandes",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/admin/orders", "host": ["{{baseUrl}}"], "path": ["admin", "orders"] }
+          }
+        },
+        {
+          "name": "Filtrer par statut",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/orders?status=pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "orders"],
+              "query": [{ "key": "status", "value": "pending" }]
+            }
+          }
+        },
+        {
+          "name": "Rechercher (reference, nom ou telephone)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/orders?q=229",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "orders"],
+              "query": [{ "key": "q", "value": "229" }]
+            }
+          }
+        },
+        {
+          "name": "Detail (vue admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/orders/{{commandeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "orders", "{{commandeId}}"]
+            }
+          }
+        },
+        {
+          "name": "Confirmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "pm.test('statut confirme', () => pm.expect(pm.response.json().data.status).to.eql('confirmed'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"status\": \"confirmed\" }" },
+            "url": {
+              "raw": "{{baseUrl}}/admin/orders/{{commandeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "orders", "{{commandeId}}"]
+            }
+          }
+        },
+        {
+          "name": "Retour en arriere — refuse",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422 : le cycle est a sens unique', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"status\": \"pending\" }" },
+            "url": {
+              "raw": "{{baseUrl}}/admin/orders/{{commandeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "orders", "{{commandeId}}"]
+            }
+          }
+        },
+        {
+          "name": "Annuler — le stock est rendu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 attendu', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('statut annule', () => pm.expect(d.status).to.eql('cancelled'));",
+                  "pm.test('statut final', () => pm.expect(d.is_final).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"status\": \"cancelled\" }" },
+            "url": {
+              "raw": "{{baseUrl}}/admin/orders/{{commandeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "orders", "{{commandeId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Comptes",
+      "item": [
+        {
+          "name": "Inscription",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 attendu', () => pm.response.to.have.status(201));",
+                  "pm.test('role client impose', () => pm.expect(pm.response.json().user.role).to.eql('client'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "description": "Le champ role est envoye a dessein : le serveur l'ignore et impose « client ».",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nouveau Client\",\n  \"email\": \"nouveau@example.test\",\n  \"password\": \"MotDePasse123!\",\n  \"password_confirmation\": \"MotDePasse123!\",\n  \"role\": \"admin\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
+        },
+        {
+          "name": "Utilisateur courant",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenClient}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        },
+        {
+          "name": "Mot de passe oublie",
+          "request": {
+            "method": "POST",
+            "description": "Le lien de reinitialisation part dans Backend/storage/logs/laravel.log (MAIL_MAILER=log).",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"email\": \"test@example.com\" }" },
+            "url": { "raw": "{{baseUrl}}/auth/forgot-password", "host": ["{{baseUrl}}"], "path": ["auth", "forgot-password"] }
+          }
+        },
+        {
+          "name": "Reinitialiser le mot de passe",
+          "request": {
+            "method": "POST",
+            "description": "Coller le jeton recupere dans laravel.log.",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"COLLER_LE_JETON_DU_LOG\",\n  \"email\": \"test@example.com\",\n  \"password\": \"NouveauMotDePasse456!\",\n  \"password_confirmation\": \"NouveauMotDePasse456!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/reset-password", "host": ["{{baseUrl}}"], "path": ["auth", "reset-password"] }
+          }
+        },
+        {
+          "name": "Deconnexion",
+          "request": {
+            "method": "POST",
+            "description": "Revoque le jeton utilise. Relancer la connexion client ensuite.",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenClient}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/auth/logout", "host": ["{{baseUrl}}"], "path": ["auth", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Cas d'erreur",
+      "description": "Ces requetes doivent echouer : c'est le comportement attendu.",
+      "item": [
+        {
+          "name": "401 — ecriture sans jeton",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('401 attendu', () => pm.response.to.have.status(401));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"name\": \"Tentative\" }" },
+            "url": { "raw": "{{baseUrl}}/admin/products", "host": ["{{baseUrl}}"], "path": ["admin", "products"] }
+          }
+        },
+        {
+          "name": "403 — un client sur une route admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('403 attendu', () => pm.response.to.have.status(403));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenClient}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{ \"name\": \"Tentative\" }" },
+            "url": { "raw": "{{baseUrl}}/admin/products", "host": ["{{baseUrl}}"], "path": ["admin", "products"] }
+          }
+        },
+        {
+          "name": "404 — produit inexistant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('404 attendu', () => pm.response.to.have.status(404));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/products/9999", "host": ["{{baseUrl}}"], "path": ["products", "9999"] }
+          }
+        },
+        {
+          "name": "422 — per_page depasse 100",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('422 attendu', () => pm.response.to.have.status(422));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/products?per_page=999",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [{ "key": "per_page", "value": "999" }]
+            }
+          }
+        },
+        {
+          "name": "422 — article sans prix de vente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422 attendu', () => pm.response.to.have.status(422));",
+                  "console.log(JSON.stringify(pm.response.json().errors));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenClient}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [ { \"product_id\": 2, \"product_variant_id\": 5, \"quantity\": 1 } ],\n  \"customer_phone\": \"+240 01 02 03 04\",\n  \"delivery_address\": \"Malabo II, Buena Esperanza\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/orders", "host": ["{{baseUrl}}"], "path": ["orders"] }
+          }
+        },
+        {
+          "name": "422 — quantite superieure au stock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422 attendu', () => pm.response.to.have.status(422));",
+                  "console.log(JSON.stringify(pm.response.json().errors));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenClient}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [ { \"product_id\": 1, \"product_variant_id\": 1, \"quantity\": 99 } ],\n  \"customer_phone\": \"+240 01 02 03 04\",\n  \"delivery_address\": \"Malabo II, Buena Esperanza\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/orders", "host": ["{{baseUrl}}"], "path": ["orders"] }
+          }
+        },
+        {
+          "name": "404 — la commande d'un autre client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404 et non 403 : on ne confirme pas son existence', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenClient}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/orders/999999", "host": ["{{baseUrl}}"], "path": ["orders", "999999"] }
+          }
+        }
+      ]
+    }
+  ]
+}

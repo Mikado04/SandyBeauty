@@ -17,6 +17,12 @@ return Application::configure(basePath: dirname(__DIR__))
     $middleware->alias([
         'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
     ]);
+
+    // Choisit la langue de chaque reponse (?lang= puis Accept-Language, sinon
+    // espagnol). Applique a toute l'API, y compris les routes publiques.
+    $middleware->api(append: [
+        \App\Http\Middleware\SetApiLocale::class,
+    ]);
 })
 
     ->withExceptions(function (Exceptions $exceptions) {

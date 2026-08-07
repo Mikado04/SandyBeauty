@@ -1,8 +1,47 @@
 # Contrat d'API — Sandy Beauty
 
-**Base URL** · dev : `http://localhost:8000/api` — prod : `https://<api.domaine>/api`
+**Base URL** · dev : `http://127.0.0.1:8000/api` — prod : `https://<api.domaine>/api`
 **Format** : JSON uniquement · **Auth** : jeton Bearer (Sanctum)
+**Marché** : Guinée Équatoriale · **Langues** : espagnol (principale), français
 **Autorité** : ce fichier. Toute modification passe par une PR validée par @Mikado04 et @Cephas-67.
+
+## Langues
+
+Le catalogue est bilingue : **espagnol principal**, français secondaire.
+
+**La forme du contrat ne change pas.** `name`, `description`, `positioning`, `specs`…
+gardent le type qu'ils avaient : c'est le serveur qui choisit la langue. Le front n'a
+rien à réécrire, il ajoute seulement un paramètre.
+
+| Choix de la langue | Priorité |
+|---|---|
+| `?lang=es` ou `?lang=fr` | 1 — l'emporte sur tout |
+| En-tête `Accept-Language` | 2 |
+| Défaut | 3 — **espagnol** |
+
+Une valeur inconnue (`?lang=en`) n'est **pas** une erreur : elle retombe sur l'espagnol.
+Renvoyer 422 casserait la navigation pour une faute de frappe.
+
+Chaque réponse porte `Content-Language` et `Vary: Accept-Language`. Changer de langue
+côté front implique de **recharger** les données — c'est le prix de la simplicité du
+contrat, négligeable pour un catalogue de 37 produits.
+
+⚠️ **Repli automatique.** Aucun produit n'a encore de traduction espagnole. Tant que
+c'est le cas, l'API sert le **français** à la place — servir une fiche sans nom serait
+pire. Le repli joue dans les deux sens et disparaîtra à mesure que les traductions
+arrivent. Une traduction faite uniquement d'espaces est traitée comme absente.
+
+Champs traduits : `name`, `positioning`, `description` (produits) · `variant_name`,
+`formulation`, `specs` (déclinaisons) · `name` (catégories) · `name`, `positioning`,
+`packaging`, `price_positioning` (collections) · `alt` (images) · `tagline`,
+`copyright` (société). `format` ne l'est pas — « 50 ml » ne dépend pas de la langue.
+
+**La recherche `?q=` couvre les deux langues** quelle que soit celle demandée : tant que
+les traductions sont incomplètes, un mot français doit trouver la fiche même en espagnol.
+
+**Une commande fige le libellé dans la langue où elle a été passée.** Une cliente ayant
+commandé en espagnol relit sa commande en espagnol, même si la fiche est ensuite
+consultée en français.
 
 ## Conventions
 
@@ -67,11 +106,19 @@ php artisan key:generate
 touch database/database.sqlite       # ou New-Item sous PowerShell
 php artisan migrate --seed           # 2 collections · 10 catégories · 37 produits · 158 variantes
 php artisan storage:link             # sinon les images renvoient 404
-php artisan serve                    # http://localhost:8000
+php artisan serve                    # http://127.0.0.1:8000
 ```
 
-Côté front : `VITE_API_URL=http://localhost:8000/api`. Le CORS autorise déjà
-`localhost:5173`.
+Côté front : `VITE_API_URL=http://127.0.0.1:8000/api`. Le CORS autorise toutes les
+origines en développement.
+
+⚠️ **Utiliser `127.0.0.1`, pas `localhost`.** Sous Windows, `localhost` se résout
+d'abord en IPv6 (`::1`) alors que `php artisan serve` n'écoute qu'en IPv4 : on obtient
+un « connexion impossible » alors que le serveur tourne parfaitement.
+
+Un banc d'essai complet des 33 routes est fourni dans **`docs/api.http`** (extension
+VS Code « REST Client ») : connexions, catalogue, administration, commandes et cas
+d'erreur, avec récupération automatique des jetons.
 
 **Aucun serveur MySQL n'est nécessaire** pour développer ni pour lancer les tests : un
 fichier SQLite suffit. C'est le moyen le plus rapide de disposer des vraies données.
@@ -342,6 +389,12 @@ sort_order=0     ·  product_variant_id=41
   le champ `slug` — même s'il n'a pas été envoyé. Envoyer alors un slug explicite.
 - `role`, `products_count` et `categories_count` ne sont **jamais** écrivables : envoyés,
   ils sont ignorés sans erreur. Les décomptes sont toujours calculés.
+- **Traductions** : les champs espagnols s'écrivent avec le suffixe `_es`
+  (`name_es`, `description_es`, `specs_es`…). Seule la version française est obligatoire
+  à la création. Un jeton administrateur reçoit en plus un bloc **`translations`** portant
+  les **valeurs brutes des deux langues, sans repli** — indispensable pour un formulaire
+  d'édition : alimenté par les champs traduits, il afficherait le français là où
+  l'espagnol manque et l'enregistrerait comme traduction espagnole au premier envoi.
 - Aucune suppression n'efface un parent non vide en cascade silencieuse.
 
 ### Champs acceptés

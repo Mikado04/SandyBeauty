@@ -37,7 +37,7 @@ class CompanyInfoWriteTest extends TestCase
         $this->putJson('/api/admin/company-info', [
             'name'    => 'Sandy Beauty',
             'tagline' => 'La beauté au naturel',
-            'phone_1' => '+229 01 23 45 67',
+            'phone_1' => '+240 01 23 45 67',
             'email'   => 'contact@sandybeauty.test',
             'website' => 'https://sandybeauty.test',
         ], $this->enAdmin)
@@ -101,8 +101,8 @@ class CompanyInfoWriteTest extends TestCase
         CompanyInfo::factory()->create();
 
         $ecriture = $this->putJson('/api/admin/company-info', [
-            'name'    => 'Sandy Beauty Cotonou',
-            'address' => 'Rue 12, Cotonou',
+            'name'    => 'Sandy Beauty Malabo',
+            'address' => 'Malabo II, Buena Esperanza',
         ], $this->enAdmin)->assertOk()->json('data');
 
         $lecture = $this->getJson('/api/company-info')->assertOk()->json('data');

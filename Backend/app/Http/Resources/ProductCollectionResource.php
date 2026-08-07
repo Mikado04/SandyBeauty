@@ -16,12 +16,22 @@ class ProductCollectionResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'name' => $this->name,
+            'name' => $this->traduire('name'),
             'slug' => $this->slug,
-            'positioning' => $this->positioning,
-            'packaging' => $this->packaging,
-            'price_positioning' => $this->price_positioning,
+            'positioning' => $this->traduire('positioning'),
+            'packaging' => $this->traduire('packaging'),
+            'price_positioning' => $this->traduire('price_positioning'),
             'categories_count' => $this->whenCounted('categories'),
+
+            'translations' => $this->when(
+                $request->user('sanctum')?->isAdmin() ?? false,
+                fn () => [
+                    'name'              => $this->traductions('name'),
+                    'positioning'       => $this->traductions('positioning'),
+                    'packaging'         => $this->traductions('packaging'),
+                    'price_positioning' => $this->traductions('price_positioning'),
+                ]
+            ),
         ];
     }
 }

@@ -14,8 +14,8 @@ class CompanyInfoFactory extends Factory
         return [
             'name'      => 'Sandy Beauty',
             'tagline'   => fake()->sentence(),
-            'phone_1'   => '+229 01 23 45 67',
-            'phone_2'   => '+229 09 87 65 43',
+            'phone_1'   => '+240 01 23 45 67',
+            'phone_2'   => '+240 09 87 65 43',
             'email'     => fake()->companyEmail(),
             'website'   => 'https://sandybeauty.test',
             'address'   => fake()->address(),

@@ -13,12 +13,18 @@ class ProductCollection extends Model
 
     protected $table = 'collections';
 
+    use Concerns\HasTranslations;
+
     protected $fillable = [
         'name',
+        'name_es',
         'slug',
         'positioning',
+        'positioning_es',
         'packaging',
+        'packaging_es',
         'price_positioning',
+        'price_positioning_es',
         'sort_order',
     ];
 

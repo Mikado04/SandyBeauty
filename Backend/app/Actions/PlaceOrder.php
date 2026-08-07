@@ -166,9 +166,13 @@ class PlaceOrder
 
             // Instantané : ces valeurs ne doivent plus jamais bouger, même si le
             // produit est renommé, réétiqueté ou retiré du catalogue.
-            'product_name'       => $produit->name,
+            //
+            // Le libellé est figé dans la langue où la commande a été passée :
+            // un client ayant commandé en espagnol doit relire sa commande en
+            // espagnol, même si la fiche est ensuite consultée en français.
+            'product_name'       => $produit->traduire('name'),
             'product_code'       => $produit->code,
-            'variant_name'       => $variante?->variant_name,
+            'variant_name'       => $variante?->traduire('variant_name'),
 
             'unit_price'         => $prix,
             'quantity'           => $ligne['quantity'],

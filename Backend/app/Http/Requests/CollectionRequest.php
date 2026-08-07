@@ -26,7 +26,11 @@ class CollectionRequest extends FormRequest
         $required   = $this->isMethod('POST') ? 'required' : 'sometimes';
 
         return [
-            'name'              => [$required, 'string', 'max:255'],
+            'name'                 => [$required, 'string', 'max:255'],
+            'name_es'              => ['nullable', 'string', 'max:255'],
+            'positioning_es'       => ['nullable', 'string'],
+            'packaging_es'         => ['nullable', 'string', 'max:255'],
+            'price_positioning_es' => ['nullable', 'string', 'max:255'],
             'slug'              => ['nullable', 'string', 'max:255', Rule::unique('collections', 'slug')->ignore($collection)],
             'positioning'       => ['nullable', 'string'],
             'packaging'         => ['nullable', 'string', 'max:255'],

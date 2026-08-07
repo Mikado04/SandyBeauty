@@ -70,9 +70,9 @@ class OrderManagementTest extends TestCase
     {
         $cible = Order::factory()->create([
             'customer_name'  => 'Awa Diallo',
-            'customer_phone' => '+229 01 99 88 77',
+            'customer_phone' => '+240 01 99 88 77',
         ]);
-        Order::factory()->create(['customer_name' => 'Autre Personne', 'customer_phone' => '+229 05 00 00 00']);
+        Order::factory()->create(['customer_name' => 'Autre Personne', 'customer_phone' => '+240 05 00 00 00']);
 
         foreach ([$cible->reference, 'Awa', '99 88'] as $terme) {
             $this->getJson('/api/admin/orders?q=' . urlencode($terme), $this->enAdmin)

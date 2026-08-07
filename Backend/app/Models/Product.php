@@ -14,8 +14,10 @@ class Product extends Model
 
     use HasFactory;
     
+    use Concerns\HasTranslations;
+
     protected $fillable = [
-        'category_id', 'code', 'slug', 'name', 'format', 'pao_months', 'price_min', 'price_max', 'price', 'price_currency', 'positioning', 'description', 'in_stock', 'stock_quantity', 'sort_order',
+        'category_id', 'code', 'slug', 'name', 'name_es', 'format', 'pao_months', 'price_min', 'price_max', 'price', 'price_currency', 'positioning', 'positioning_es', 'description', 'description_es', 'in_stock', 'stock_quantity', 'sort_order',
     ];
 
     protected function casts(): array
