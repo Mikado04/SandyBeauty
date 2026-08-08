@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Habillage Sandy Beauty du template HUMAN.
+   --------------------------------------------------------------------------
+   Le template a ete concu pour une grotesque CONDENSEE (Barlow Condensed) :
+   graisse 900, tout en capitales, interlettrage a -0,045em. Sandy Beauty ecrit
+   en Cigra, un didone a fort contraste qui n'existe QU'EN GRAISSE 400.
+
+   Trois defauts en decoulent si on laisse les reglages du template :
+     - graisse 700 a 900 demandee a une police qui n'a que 400 : le navigateur
+       synthetise le gras en epaississant le trace, et les delies bavent ;
+     - interlettrage a -0,045em : les hairlines d'un didone se touchent ;
+     - capitales continues sous 24px : les delies s'effacent, verifie sur
+       specimen.
+
+   Ce fichier ne corrige QUE ca. Aucune structure n'est modifiee, aucun
+   selecteur de mise en page n'est touche : uniquement famille, graisse,
+   casse et interlettrage.
+   ========================================================================== */
+
+/* ==========================================================================
+   POURQUOI `.dt.sandy-home` ET PAS `.sandy-home`
+   --------------------------------------------------------------------------
+   Le template declare ses variables sur `.dt`, et nos surcharges visaient
+   `.sandy-home`. Les deux classes sont sur LE MEME element et ont la MEME
+   specificite (0,1,0). A specificite egale, c'est la regle qui apparait en
+   dernier dans le document qui l'emporte.
+
+   Or le template injecte sa feuille avec `<style>{CSS}</style>` DANS son JSX,
+   donc dans le <body>, apres le CSS groupe qui vit dans le <head>. Le template
+   gagnait systematiquement : `--dt-nav-h` restait a 46px et `--dt-pad` a 24px,
+   alors que les deux etaient reecrits ici.
+
+   Consequence visible, et c'est le bug remonte par Cephas : l'encart flottant
+   se calait a `46 + 16 = 62px`, donc DERRIERE une barre de 104px de haut. La
+   barre porte `z-index: 100` et le template entier vit sous elle (`.dt` a
+   `isolation: isolate` sans z-index, donc tout son contenu est peint dessous,
+   quel que soit son z-index interne). La croix de fermeture etait bien
+   visible, mais c'est la barre qui recevait le clic.
+
+   Doubler la classe (`.dt.sandy-home`, 0,2,0) passe devant sans avoir a
+   toucher au template ni a recourir a `!important`.
+   ========================================================================== */
+.dt.sandy-home {
+  --dt-nav-h: 104px;
+}
+@media (max-width: 899px) {
+  .dt.sandy-home {
+    --dt-nav-h: 84px;
+  }
+}
+
+/* Une ancre qui saute pile en haut du viewport place le titre de section
+   derriere la barre fixe. `scroll-margin-top` decale la cible de la hauteur de
+   la barre, plus une respiration. */
+.sandy-home [id],
+.sb-section[id] {
+  scroll-margin-top: 120px;
+}
+
+/* ---- le titre du hero doit passer SOUS la barre ----
+   Le template reservait `--dt-nav-h + 24px`. Insuffisant ici, pour une raison
+   qui n'est pas la hauteur de la barre : avec `line-height` inferieur a 1, la
+   boite de ligne est PLUS COURTE que les lettres. A 220px de corps et 0,88
+   d'interligne, la boite fait 194px et les hampes du D et du L debordent d'une
+   trentaine de pixels VERS LE HAUT, hors de toute reservation de place. Le
+   titre passait donc derriere le logo alors que le calcul semblait juste.
+
+   Deux corrections, et il faut les deux : on remonte l'interligne au-dessus
+   de 1 pour que la boite contienne vraiment les lettres, et on ajoute une
+   marge franche sous la barre. */
+.sandy-home .dt-hero {
+  padding-top: calc(var(--dt-nav-h) + 56px);
+}
+@media (max-width: 899px) {
+  .sandy-home .dt-hero {
+    padding-top: calc(var(--dt-nav-h) + 32px);
+  }
+}
+.sandy-home .dt-hero-title {
+  font-weight: 400;
+  /* 1.02 et non 0.88 : Cigra a des hampes hautes et des jambages profonds.
+     Sous 1, la boite ne les contient pas et le titre mord sur ses voisins. */
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  /* Un cran plus petit : a 11,5vw le titre touchait le bord droit sur les
+     ecrans intermediaires, et Cigra est plus large qu'une condensee. */
+  font-size: clamp(56px, 10vw, 190px);
+}
+
+/* ---- sous-titre du hero : sous 30px, on repasse en Inter ----
+   Bodoni en capitales a 17px n'est pas une intention de design, c'est une
+   phrase qu'on ne lit pas. */
+.sandy-home .dt-hero-caption {
+  font-family: var(--dt-font);
+  font-weight: 400;
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  max-width: 34ch;
+  opacity: 0.75;
+}
+
+/* La ligne d'ingredients reste en capitales : c'est une enseigne, pas une
+   phrase. Mais en Inter, espacee, pour tenir la lisibilite. */
+.sandy-home .dt-hero-cats {
+  font-family: var(--dt-font);
+  font-weight: 500;
+  font-size: clamp(10px, 0.85vw, 12px);
+  letter-spacing: 0.18em;
+  margin-top: 20px;
+  opacity: 0.55;
+}
+
+/* ---- noms d'ingredients sur les cartes du tapis ----
+   `mix-blend-mode: difference` du template posait du blanc invisible sur les
+   photos claires. Un aplat emeraude translucide garantit le contraste quelle
+   que soit la photo dessous, et reste dans la charte. */
+.sandy-home .dt-talent-name {
+  font-family: var(--dt-font);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: clamp(16px, 1.4vw, 26px);
+  letter-spacing: 0;
+  text-transform: none;
+  mix-blend-mode: normal;
+  color: var(--dt-bg);
+  background: linear-gradient(to top, rgb(33 107 66 / 0.85), transparent);
+}
+
+/* ---- pastille de categorie ---- */
+.sandy-home .dt-talent-tag {
+  background: var(--dt-accent);
+  color: var(--dt-ink);
+  padding: 4px 8px;
+  letter-spacing: 0.08em;
+  width: fit-content;
+}
+
+/* ---- titres de gamme : Bodoni tient a 30px, mais pas en capitales ---- */
+.sandy-home .dt-service h3 {
+  font-weight: 400;
+  font-size: clamp(26px, 2.6vw, 36px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-transform: none;
+}
+.sandy-home .dt-service p {
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 42ch;
+  opacity: 0.78;
+}
+
+/* ---- entrees "Casa" : 22px, donc Inter ---- */
+.sandy-home .dt-insights h4 {
+  font-family: var(--dt-font);
+  font-weight: 500;
+  font-size: clamp(17px, 1.7vw, 22px);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+/* ---- titres de section : l'or en filet, jamais en corps de texte ----
+   L'or sur creme donne 2,1:1, illisible. Il ne sert donc qu'a la barre. */
+.sandy-home .dt-section-head {
+  border-bottom-color: var(--dt-accent);
+}
+.sandy-home .dt-caps {
+  letter-spacing: 0.16em;
+}
+
+/* ---- une adresse e-mail en capitales ne se lit pas ---- */
+.sandy-home .dt-footer-big {
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 38px);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+/* ---- nom du produit : la grille reste, la typo devient lisible ---- */
+.sandy-home .dt-project-title {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.3;
+  max-width: 34ch;
+}
+.sandy-home .dt-project-meta .dt-tag {
+  color: var(--dt-ink);
+  opacity: 0.5;
+  white-space: nowrap;
+}
+
+/* ---- format et fourchette de prix, sous le nom ----
+   `tabular-nums` : sans lui, chaque chiffre a sa propre chasse et la colonne
+   de prix danse d'une carte a l'autre. C'est le detail qui distingue une vraie
+   boutique d'une maquette. */
+.sandy-home .dt-project-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- signature de la marque dans le pied ---- */
+.sandy-home .dt-footer-tagline {
+  margin: 0 0 20px;
+  max-width: 38ch;
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+/* ---- nom de la marque dans la barre ---- */
+.sandy-home .dt-nav-marque {
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+/* ---- respiration : le template est dense, la marque est un luxe calme ---- */
+@media (min-width: 900px) {
+  .dt.sandy-home {
+    --dt-pad: 48px;
+  }
+  .sandy-home .dt-projects {
+    padding-top: 120px;
+  }
+  .sandy-home .dt-services,
+  .sandy-home .dt-insights {
+    padding-block: 96px;
+  }
+}
+
+/* ---- ce que le template demande encore a la police d'affichage ----
+   `dt-book-thumb` (900) et le nom sur les cartes du tapis (800) passeraient en
+   gras synthetise. Le premier repasse en 400, le second en Inter : a 16-26px
+   sur une photo, une grotesque tient mieux qu'un didone. */
+.sandy-home .dt-book-thumb {
+  font-family: var(--dt-font);
+  font-weight: 600;
+  font-size: 18px;
+}
+.sandy-home .dt-talent-name {
+  font-weight: 600;
+}
+
+/* ---- encart flottant : sous la barre, pas dessus ----
+   Le template le calait a `top: 60px`, ce qui le placait sous une barre de
+   46px. La notre en fait 104 au repos : l'encart chevauchait les liens et le
+   panier. On le recale sur la meme variable que tout le reste, pour qu'il
+   suive automatiquement si la barre rechange de hauteur. */
+.sandy-home .dt-book {
+  top: calc(var(--dt-nav-h) + 16px);
+  right: 24px;
+  /* Ceinture et bretelles : meme si la barre changeait encore de hauteur,
+     l'encart resterait cliquable. `.dt` etant un contexte d'empilement isole,
+     ce z-index ne le fait pas passer AU-DESSUS de la barre pour autant, il
+     range seulement l'encart au-dessus de ses propres voisins. La vraie
+     protection reste le calcul de `top` ci-dessus. */
+  z-index: 70;
+}
+@media (min-width: 900px) {
+  .sandy-home .dt-book {
+    right: 48px;
+  }
+}
+
+/* Le titre ayant recupere son interligne, la legende a besoin d'un peu plus
+   d'air pour ne pas coller aux jambages du V et du A. */
+.sandy-home .dt-hero-caption {
+  margin-top: 40px;
+}

@@ -1,111 +1,159 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import 'tailwindcss';
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* ==========================================================================
+   Cigra, police de titres
+   --------------------------------------------------------------------------
+   Auto-hebergee : aucun appel a un domaine tiers, donc aucune poignee de main
+   TLS supplementaire. Sur reseau contraint, c'est un aller-retour economise
+   avant le premier pixel de titre.
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+   Sous-ensemble latin + accents espagnols et francais : 43,6 ko en .otf
+   d'origine, 16,7 ko en woff2 pour 150 caracteres. La police ne sert qu'aux
+   grands titres, garder les 355 signes du fichier source serait payer pour
+   des glyphes que le site n'ecrira jamais.
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+   ⚠️ UNE SEULE GRAISSE, 400. Ni gras, ni italique, ni axe variable (verifie
+   avec fontTools). Lui demander 600 ou 700 pousse le navigateur a SYNTHETISER
+   le gras en epaississant le trace : sur un didone a fort contraste, les
+   deliés bavent et le rendu devient sale. Toute regle qui pose `font-display`
+   pose donc `font-weight: 400`.
+
+   `font-display: swap` : sur la 3G de Malabo, un titre invisible en attendant
+   la police est pire qu'un titre affiche en serif systeme puis remplace.
+
+   ⚠️ LICENCE A REGLER AVANT LA MISE EN LIGNE.
+   `assets-sources/polices/cigra-free/Agreement.txt` dit : "This font is ONLY
+   for PERSONAL USE. NO COMMERCIAL USE ALLOWED", et prevoit une penalite de
+   100 fois la licence standard en cas d'usage commercial non autorise. Sandy
+   Beauty vend des produits : c'est exactement l'usage vise par l'interdiction.
+   Voir `assets-sources/README.md` pour les deux issues possibles. Retirer ce
+   bloc @font-face suffit a basculer sur le repli, aucun composant a toucher.
+   ========================================================================== */
+@font-face {
+  font-family: 'Cigra';
+  src: url('/fonts/cigra-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* ==========================================================================
+   Sandy Beauty, tokens de marque
+   --------------------------------------------------------------------------
+   Les trois couleurs sont echantillonnees sur le packaging reel : verre
+   emeraude, finitions dorees, etui creme. Ce ne sont pas des preferences
+   esthetiques, c'est la marque physique.
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+   Regle : chaque couleur a UN emploi.
+     emeraude  texte, fonds sombres, structure
+     creme     fond de page, grands aplats calmes
+     or        accent, filets, ce qui se clique
+
+   Pour adoucir, on baisse l'opacite de la MEME couleur (/60, /40, /12).
+   On ne cree jamais une seconde teinte d'emeraude ni un second or.
+   ========================================================================== */
+
+@theme {
+  /* ---- couleurs de marque ----
+     Le vert est celui du LOGO, echantillonne sur les pleins du wordmark
+     (#216B42, 1350 px sur l'echantillon, teinte dominante). Il est plus clair
+     que le vert du packaging (#1B4332 a #214C38), et ce choix a une
+     consequence mesuree qu'il faut connaitre :
+
+       texte vert sur creme        5,75:1   AA, mais plus AAA (etait 9,85:1)
+       creme sur aplat vert        5,75:1   AA
+       or #C9A86A sur vert         2,86:1   ECHEC (etait 4,90:1)
+       or clair #E8C88A sur vert   4,02:1   grand texte seulement (>= 24px)
+
+     D'ou deux regles qui ne se contournent pas :
+       - sur un aplat vert, le texte courant est CREME, jamais or ;
+       - l'or n'apparait sur le vert qu'en gros (>= 24px) et en version claire,
+         ou en filet purement decoratif. */
+  --color-emeraude: #216b42;
+  --color-creme: #f5f1eb;
+  --color-or: #c9a86a;
+  --color-or-clair: #e8c88a;
+
+  /* Le vert du logo, assombri. UN SEUL emploi : le texte pose sur un aplat or.
+     Le vert du logo y donne 2,86:1, illisible ; celui-ci donne 6,31:1. Ce
+     n'est pas une seconde couleur de marque, c'est la meme teinte descendue
+     pour tenir un contraste. Ne pas s'en servir ailleurs. */
+  --color-sur-or: #143020;
+
+  /* Blanc pur, distinct de la creme : sert aux cartes posees SUR la creme.
+     Sans lui, une carte blanche et son fond creme se confondent. */
+  --color-papier: #ffffff;
+
+  /* ---- roles semantiques (a preferer aux noms de couleurs dans le JSX) ---- */
+  --color-fond: var(--color-creme);
+  --color-encre: var(--color-emeraude);
+  --color-accent: var(--color-or);
+  --color-filet: rgb(33 107 66 / 0.12);
+
+  /* ---- typographie ----
+     Cigra : didone a terminaisons evasees, fournie par Cephas. Porte le nom
+     et les grands titres. Inter : grotesque neutre, porte les donnees, les
+     prix, les formulaires. C'est le contraste entre les deux qui donne le
+     registre "maison de cosmetique".
+     Jamais de Cigra sous 24px : ses delies s'effacent, verifie sur specimen. */
+  --font-display: 'Cigra', 'Didot', 'Times New Roman', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ---- rythme ----
+     Echelle de 4px sans exception. Jamais de padding: 13px. */
+  --radius-carte: 2px;
+  --radius-champ: 4px;
+
+  /* Ombres subtiles et JAMAIS colorees. */
+  --shadow-douce: 0 2px 8px rgb(0 0 0 / 0.08);
+  --shadow-levee: 0 10px 30px rgb(0 0 0 / 0.1);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* ==========================================================================
+   Socle
+   ========================================================================== */
+
+html {
+  /* Lenis pilote le defilement : le scroll-behavior natif entrerait en
+     conflit avec lui sur les ancres et produirait un double mouvement. */
+  scroll-behavior: auto;
 }
 
 body {
   margin: 0;
+  background: var(--color-fond);
+  color: var(--color-encre);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+::selection {
+  background: rgb(201 168 106 / 0.3);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+/* Les prix et les references produit ne doivent pas danser d'un chiffre a
+   l'autre : une colonne de prix qui bouge trahit un site amateur. */
+.chiffres {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visible partout : produit commercial, l'accessibilite n'est pas une
+   option. On le pose une fois ici plutot que composant par composant. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-or);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

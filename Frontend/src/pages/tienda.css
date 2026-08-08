@@ -1,0 +1,478 @@
+/* ==========================================================================
+   Boutique et fiche produit.
+   Registre BOUTIQUE : les animations y sont fonctionnelles uniquement.
+   ========================================================================== */
+
+/* ---------- filtres ---------- */
+.sb-filtres {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.sb-recherche {
+  display: flex;
+  gap: 8px;
+  max-width: 560px;
+}
+.sb-recherche .sb-champ {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid rgb(33 107 66 / 0.22);
+  border-radius: 4px;
+  background: var(--color-papier);
+  color: inherit;
+  font-family: inherit;
+  font-size: 15px;
+}
+.sb-recherche .sb-champ:focus {
+  border-color: var(--color-or);
+}
+
+.sb-jetons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sb-jeton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgb(33 107 66 / 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.sb-jeton:hover {
+  border-color: var(--color-or);
+}
+/* Le jeton actif s'inverse : aplat vert, texte creme (5,75:1). L'inverse,
+   texte vert sur or, tomberait a 2,86:1. */
+.sb-jeton.is-actif {
+  background: var(--color-emeraude);
+  border-color: var(--color-emeraude);
+  color: var(--color-creme);
+}
+.sb-jeton.-fin {
+  font-size: 13px;
+  padding: 7px 14px;
+}
+.sb-jeton-compte {
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+/* ---------- grille ---------- */
+.sb-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 32px 24px;
+}
+
+.sb-carte {
+  display: flex;
+  flex-direction: column;
+}
+.sb-carte-lien {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.sb-carte-visuel {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: rgb(33 107 66 / 0.06);
+}
+.sb-carte-visuel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Le survol ne bouge QUE l'image, dans son cadre. La carte elle-meme ne
+     saute pas : une grille entiere qui se souleve au passage du curseur donne
+     le tournis. */
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sb-carte-lien:hover img {
+  transform: scale(1.04);
+}
+
+/* Repli quand le produit n'a pas de visuel, ce qui est le cas des 37 aujourd'hui.
+   Un degrade de marque et la reference du produit, pas un carre gris. */
+.sb-carte-repli {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, var(--color-emeraude), rgb(201 168 106 / 0.85));
+}
+.sb-carte-repli-sigle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--color-creme);
+  opacity: 0.75;
+}
+
+.sb-carte-etiquette {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 10px;
+  background: var(--color-creme);
+  color: var(--color-emeraude);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sb-carte-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sb-carte-gamme {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+.sb-carte-nom {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.sb-carte-format,
+.sb-carte-variantes {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.6;
+  line-height: 1.4;
+}
+.sb-carte-prix {
+  margin: 6px 0 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.sb-carte-sansprix {
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+/* Squelette de chargement : garde la hauteur de la grille pour que rien ne
+   saute quand les vraies cartes arrivent. */
+.sb-carte.-squelette {
+  aspect-ratio: 3 / 4;
+  background: rgb(33 107 66 / 0.06);
+  animation: sb-pulse 1.4s ease-in-out infinite;
+}
+@keyframes sb-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- pagination ---------- */
+.sb-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 56px;
+}
+.sb-pagination-etat {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   Fiche produit
+   ========================================================================== */
+.sb-fiche {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .sb-fiche {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+}
+
+.sb-fiche-visuel {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: rgb(33 107 66 / 0.06);
+}
+.sb-fiche-visuel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sb-fiche-vignettes {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.sb-vignette {
+  width: 64px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+.sb-vignette img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sb-vignette.is-actif {
+  border-color: var(--color-or);
+}
+
+.sb-fiche-gamme {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.sb-fiche-nom {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+.sb-fiche-format {
+  margin: 0 0 20px;
+  font-size: 15px;
+  opacity: 0.7;
+}
+.sb-fiche-prix {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 6px;
+}
+.sb-fiche-positionnement {
+  margin: 24px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 52ch;
+  opacity: 0.8;
+}
+
+/* ---------- selecteur de declinaison ---------- */
+.sb-variantes {
+  margin: 32px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid rgb(33 107 66 / 0.14);
+}
+.sb-variantes-titre {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sb-variante {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 8px;
+  border: 1px solid rgb(33 107 66 / 0.16);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+.sb-variante:hover {
+  border-color: var(--color-or);
+}
+.sb-variante.is-actif {
+  border-color: var(--color-emeraude);
+  background: rgb(33 107 66 / 0.05);
+}
+.sb-variante[disabled] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.sb-variante-nom {
+  font-weight: 600;
+  font-size: 15px;
+}
+.sb-variante-formule {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+.sb-variante-etat {
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- specifications ----------
+   `specs` est un dictionnaire OUVERT cle -> chaine. On l'affiche tel quel,
+   sans interpreter les cles : le contrat previent qu'elles evoluent. */
+.sb-specs {
+  margin: 28px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid rgb(33 107 66 / 0.14);
+}
+.sb-specs > div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 20px;
+  padding-block: 8px;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .sb-specs > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+.sb-specs dt {
+  opacity: 0.55;
+  text-transform: capitalize;
+}
+.sb-specs dd {
+  margin: 0;
+}
+
+.sb-fiche-achat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.sb-fiche-quantite {
+  width: 76px;
+  padding: 12px;
+  border: 1px solid rgb(33 107 66 / 0.22);
+  border-radius: 4px;
+  background: var(--color-papier);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Fil d'ariane, commandes
+   ========================================================================== */
+.sb-fil {
+  margin-bottom: 28px;
+  font-size: 13px;
+  opacity: 0.65;
+}
+.sb-fil a {
+  color: inherit;
+  text-decoration: none;
+}
+.sb-fil a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sb-pedidos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sb-pedido {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 24px;
+  padding-block: 20px;
+  border-top: 1px solid rgb(33 107 66 / 0.12);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+.sb-pedidos li:last-child .sb-pedido {
+  border-bottom: 1px solid rgb(33 107 66 / 0.12);
+}
+.sb-pedido:hover {
+  background: var(--color-papier);
+}
+@media (min-width: 800px) {
+  .sb-pedido {
+    grid-template-columns: 160px 1fr 130px 200px 120px;
+    align-items: center;
+  }
+}
+.sb-pedido-ref {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sb-pedido-date,
+.sb-pedido-articles {
+  font-size: 14px;
+  opacity: 0.65;
+}
+.sb-pedido-total {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Etat de commande : la couleur ne porte JAMAIS l'information seule, le
+   libelle textuel du serveur est toujours affiche a cote. Un daltonien lit le
+   meme statut que tout le monde. */
+.sb-etat {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.sb-etat.-pending {
+  opacity: 0.7;
+}
+.sb-etat.-confirmed,
+.sb-etat.-shipped {
+  color: var(--color-emeraude);
+  background: rgb(33 107 66 / 0.08);
+}
+.sb-etat.-delivered {
+  color: var(--color-sur-or);
+  background: rgb(201 168 106 / 0.35);
+}
+.sb-etat.-cancelled {
+  color: #9b2226;
+  background: rgb(155 34 38 / 0.08);
+}

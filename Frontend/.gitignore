@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Memoire de travail interne, jamais poussee sur le depot partage
+CLAUDE.md
+AMELIORATIONS.md
+AMELIORATIONS-HERITAGE.md
+PATH.md
+.claude/
+.agents/
+skills_MD/

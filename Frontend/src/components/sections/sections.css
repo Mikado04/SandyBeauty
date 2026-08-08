@@ -1,0 +1,527 @@
+/* ==========================================================================
+   Sections ajoutees a la page d'accueil.
+   Elles partagent le meme rythme que le template : meme largeur de contenu,
+   meme echelle d'espacement de 4 px, memes tokens.
+   ========================================================================== */
+
+.sb-section {
+  padding-block: 64px;
+  padding-inline: 24px;
+  background: var(--color-creme);
+  color: var(--color-emeraude);
+}
+@media (min-width: 900px) {
+  .sb-section {
+    padding-block: 96px;
+    padding-inline: 48px;
+  }
+}
+
+.sb-section.-sombre {
+  background: var(--color-emeraude);
+  color: var(--color-creme);
+}
+
+.sb-section-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 12px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--color-or);
+}
+.sb-section.-sombre .sb-section-tete {
+  border-bottom-color: rgb(201 168 106 / 0.6);
+}
+
+.sb-etiquette {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Bodoni ne descend jamais sous 24px : sous ce seuil ses delies disparaissent.
+   Tous les titres de section sont donc au-dessus. */
+.sb-titre {
+  font-family: var(--font-display);
+  /* 400 et jamais plus : Cigra n'a qu'une graisse. Demander 600 fait
+     synthetiser le gras, et sur un didone les delies bavent. */
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0;
+  max-width: 20ch;
+}
+
+.sb-chapeau {
+  margin: 16px 0 0;
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.55;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   Certifications : bandeau defilant
+   ========================================================================== */
+.sb-certifs {
+  background: var(--color-emeraude);
+  color: var(--color-creme);
+  padding-block: 20px;
+  overflow: hidden;
+}
+.sb-certifs-piste {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: max-content;
+  /* L'animation est purement decorative et ne depend d'aucun etat : une
+     keyframe CSS suffit, inutile de reveiller GSAP pour ca. Elle est coupee
+     par le bloc prefers-reduced-motion global de index.css. */
+  animation: sb-defile 38s linear infinite;
+}
+.sb-certifs:hover .sb-certifs-piste {
+  animation-play-state: paused;
+}
+@keyframes sb-defile {
+  /* -50% et non -100% : la piste contient la liste DEUX fois, donc a mi-course
+     le second exemplaire occupe exactement la position de depart du premier.
+     La boucle est invisible. Avec -100%, la piste se viderait avant de
+     revenir, et on verrait un trou traverser l'ecran. */
+  to {
+    transform: translateX(-50%);
+  }
+}
+.sb-certif {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+.sb-certif-sigle {
+  font-family: var(--font-display);
+  /* 26px et non 20 : l'or clair sur le vert du logo donne 4,02:1, ce qui ne
+     passe QUE pour du grand texte (seuil 3:1 a partir de 24px). En dessous,
+     il faudrait repasser en creme. */
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--color-or-clair);
+}
+.sb-certif-libelle {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   Familles
+   ========================================================================== */
+.sb-familias-gamme {
+  margin-bottom: 48px;
+}
+.sb-familias-gamme:last-child {
+  margin-bottom: 0;
+}
+.sb-familias-nom {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+}
+.sb-familias-note {
+  margin: 0 0 20px;
+  font-size: 14px;
+  opacity: 0.6;
+}
+.sb-familias-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  background: rgb(33 107 66 / 0.12);
+  border: 1px solid rgb(33 107 66 / 0.12);
+}
+.sb-familia {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  background: var(--color-creme);
+  color: inherit;
+  text-decoration: none;
+  /* Le survol ne change QUE la couleur de fond. Pas de translation, pas
+     d'agrandissement : une grille de dix cartes qui sautent au passage du
+     curseur donne le tournis. */
+  transition: background-color 0.3s ease;
+}
+.sb-familia:hover {
+  background: var(--color-papier);
+}
+.sb-familia-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sb-familia-nom {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+.sb-familia-compte {
+  font-size: 12px;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sb-familia-exemple {
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.6;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Procede
+   ========================================================================== */
+.sb-proceso-liste {
+  display: grid;
+  gap: 0;
+  margin-top: 40px;
+  counter-reset: etape;
+}
+.sb-etape {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding-block: 28px;
+  border-top: 1px solid rgb(245 241 235 / 0.18);
+}
+.sb-etape:last-child {
+  border-bottom: 1px solid rgb(245 241 235 / 0.18);
+}
+@media (min-width: 800px) {
+  .sb-etape {
+    grid-template-columns: 80px 260px 1fr;
+    gap: 32px;
+    align-items: baseline;
+  }
+}
+.sb-etape-numero {
+  font-family: var(--font-display);
+  /* Meme raison que les sigles : l'or clair sur vert n'est lisible qu'en
+     grand. 26px met le numero au-dessus du seuil. */
+  font-size: 26px;
+  color: var(--color-or-clair);
+  font-variant-numeric: tabular-nums;
+}
+.sb-etape-titre {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2vw, 28px);
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.sb-etape-corps {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.75;
+  max-width: 52ch;
+}
+
+/* ==========================================================================
+   Fondatrice
+   ========================================================================== */
+.sb-fundadora {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .sb-fundadora {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+}
+.sb-fundadora-portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-emeraude);
+  display: grid;
+  place-items: center;
+}
+.sb-fundadora-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Repli quand le portrait manque : initiales en creme sur emeraude. Un cadre
+   vide ou un carre gris ferait croire a une image cassee. */
+.sb-fundadora-initiales {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 9vw, 120px);
+  font-weight: 400;
+  color: rgb(201 168 106 / 0.7);
+  letter-spacing: 0.02em;
+}
+.sb-fundadora-citation {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 400;
+  /* Pas d'italique : Cigra n'en a pas, le navigateur inclinerait le romain
+     mecaniquement et le trace se deforme. La citation se signale par ses
+     guillemets et sa taille, pas par une pente fabriquee. */
+  font-style: normal;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0 0 28px;
+  max-width: 24ch;
+}
+.sb-fundadora-corps p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.65;
+  opacity: 0.78;
+  max-width: 54ch;
+}
+.sb-fundadora-signature {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-or);
+  display: inline-block;
+}
+.sb-fundadora-nom {
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0;
+}
+.sb-fundadora-role {
+  font-size: 13px;
+  opacity: 0.6;
+  margin: 2px 0 0;
+}
+
+/* ==========================================================================
+   Cabine
+   ========================================================================== */
+.sb-rituales {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+@media (min-width: 800px) {
+  .sb-rituales {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.sb-ritual {
+  padding: 24px;
+  border: 1px solid rgb(245 241 235 / 0.22);
+  transition: border-color 0.3s ease;
+}
+.sb-ritual:hover {
+  border-color: var(--color-or);
+}
+.sb-ritual-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.sb-ritual-nom {
+  font-family: var(--font-display);
+  /* 24px : plancher de lisibilite de Cigra, verifie sur specimen. */
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.sb-ritual-duree {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sb-ritual-corps {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0.75;
+}
+.sb-cabina-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+.sb-cabina-horaires {
+  font-size: 14px;
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   Livraison et paiement
+   ========================================================================== */
+.sb-entrega {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+@media (min-width: 800px) {
+  .sb-entrega {
+    grid-template-columns: 3fr 2fr;
+    gap: 64px;
+  }
+}
+.sb-entrega-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sb-entrega-liste li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 24px;
+  padding-block: 16px;
+  border-top: 1px solid rgb(33 107 66 / 0.12);
+}
+.sb-entrega-liste li:last-child {
+  border-bottom: 1px solid rgb(33 107 66 / 0.12);
+}
+.sb-entrega-zone {
+  font-weight: 600;
+  font-size: 16px;
+}
+.sb-entrega-delai {
+  grid-column: 1;
+  font-size: 13px;
+  opacity: 0.6;
+}
+.sb-entrega-tarif {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  align-self: center;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sb-moyens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sb-moyen {
+  padding: 7px 12px;
+  border: 1px solid rgb(33 107 66 / 0.18);
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* Encart d'information : c'est un fait sur l'etat du service, pas une alerte.
+   Ni rouge, ni icone d'avertissement : un filet dore et du texte. */
+.sb-note {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-left: 2px solid var(--color-or);
+  background: rgb(201 168 106 / 0.1);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Infolettre
+   ========================================================================== */
+.sb-boletin {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 800px) {
+  .sb-boletin {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+}
+.sb-boletin-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sb-champ {
+  flex: 1 1 220px;
+  padding: 13px 16px;
+  border: 1px solid rgb(245 241 235 / 0.3);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 15px;
+}
+.sb-champ::placeholder {
+  color: currentColor;
+  opacity: 0.45;
+}
+.sb-mention {
+  width: 100%;
+  margin: 4px 0 0;
+  font-size: 12px;
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   Boutons
+   ========================================================================== */
+.sb-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  /* Or sur emeraude donne 5,0:1 : lisible. L'inverse (texte or sur creme)
+     tombe a 2,1:1 et serait illisible. C'est pourquoi le bouton principal
+     porte un TEXTE emeraude sur un APLAT or, jamais le contraire. */
+  background: var(--color-or);
+  color: var(--color-sur-or);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.sb-bouton:hover {
+  background: var(--color-or-clair);
+}
+.sb-bouton[disabled],
+.sb-bouton[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.sb-bouton.-fantome {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+.sb-bouton.-fantome:hover {
+  background: rgb(245 241 235 / 0.12);
+}

@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Barre de navigation
+   ========================================================================== */
+
+.sb-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  color: var(--color-emeraude);
+  font-family: var(--font-sans);
+
+  /* Le flou est la piece maitresse : c'est lui qui empeche le titre du hero et
+     les cartes du tapis de se superposer aux liens. `backdrop-filter` floute
+     ce qui passe DERRIERE l'element, sans toucher a son propre contenu.
+     La transition porte sur le flou seul ; la couleur de fond est animee par
+     framer-motion, sur une autre propriete : les deux ne se croisent jamais. */
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  transition:
+    backdrop-filter 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-backdrop-filter 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  border-bottom: 1px solid transparent;
+}
+
+.sb-header.is-compacte {
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom-color: rgb(33 107 66 / 0.12);
+}
+
+/* Repli pour les navigateurs sans `backdrop-filter` : sans lui, la barre reste
+   translucide a 72% et le texte du hero transparait quand meme. On opacifie
+   alors franchement, c'est moins elegant mais ca reste lisible, ce qui est le
+   but de toute l'operation. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sb-header.is-compacte {
+    background-color: var(--color-creme) !important;
+  }
+}
+
+.sb-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  /* 104px, pas 64 : le logo est passe a 80px de haut et il lui faut 12px de
+     respiration en haut et en bas. Une barre trop courte rognerait le
+     medaillon, ou l'obligerait a deborder de son conteneur. */
+  height: 104px;
+  padding-inline: 24px;
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sb-header.is-compacte .sb-header-inner {
+  height: 88px;
+}
+@media (max-width: 899px) {
+  .sb-header-inner {
+    height: 84px;
+  }
+  .sb-header.is-compacte .sb-header-inner {
+    height: 76px;
+  }
+}
+@media (min-width: 900px) {
+  .sb-header-inner {
+    padding-inline: 48px;
+  }
+}
+
+/* ---------- marque ---------- */
+.sb-header-marque {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.sb-logo {
+  display: block;
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Le lockup complet mesure 4:1 : sous 900px il mangerait toute la barre et sa
+   seconde ligne ("BIOCOSMETICA S.L.U") deviendrait une trainee grise. On
+   bascule alors sur le medaillon seul. */
+.sb-logo-large {
+  display: none;
+}
+.sb-logo-etroit {
+  display: block;
+}
+@media (min-width: 900px) {
+  .sb-logo-large {
+    display: block;
+  }
+  .sb-logo-etroit {
+    display: none;
+  }
+}
+
+/* ---------- liens ---------- */
+.sb-header-nav {
+  display: none;
+  align-items: center;
+  gap: 32px;
+}
+@media (min-width: 900px) {
+  .sb-header-nav {
+    display: flex;
+  }
+}
+
+.sb-lien {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-block: 4px;
+  white-space: nowrap;
+}
+
+/* Le soulignement part de la droite au repos et revient par la gauche : le
+   trait semble suivre le curseur au lieu de clignoter. Un `transform` coute
+   une composition, pas une remise en page. */
+.sb-lien::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-or);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sb-lien:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.sb-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.sb-header-panier {
+  display: none;
+}
+@media (min-width: 900px) {
+  .sb-header-panier {
+    display: inline-block;
+  }
+}
+
+/* ---------- bouton du menu mobile ---------- */
+.sb-burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgb(33 107 66 / 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .sb-burger {
+    display: none;
+  }
+}
+
+.sb-menu-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  padding-inline: 24px;
+  background: var(--color-creme);
+  border-top: 1px solid rgb(33 107 66 / 0.1);
+}
+.sb-menu-mobile .sb-lien {
+  padding-block: 14px;
+  border-bottom: 1px solid rgb(33 107 66 / 0.08);
+}
+.sb-menu-mobile .sb-lien:last-child {
+  border-bottom: none;
+}
+
+/* ---------- utilitaire ---------- */
+.sb-visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- compte et compteur de panier ---------- */
+.sb-header-compte {
+  display: none;
+  border: none;
+  background: none;
+  padding-block: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (min-width: 900px) {
+  .sb-header-compte {
+    display: inline-block;
+  }
+}
+
+/* Pastille du panier : aplat or, chiffre en vert fonce (6,31:1). Le vert du
+   logo sur l'or ne donnerait que 2,86:1. */
+.sb-pastille {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: var(--color-or);
+  color: var(--color-sur-or);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 1px;
+}
